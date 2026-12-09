@@ -1,26 +1,6 @@
 {
-  "tag": "zed2i-ddt-v1",
+  "tag": "zed2i-ddt-v1.2",
   "videos": [
-    {
-      "asset": "ddt_2027-acceleration_a.mp4",
-      "bytes": 2771456,
-      "sha256": "02da4cde07d5621a28c01fb2f3195c0fb6dca89abb34d4e8a28e8b91109243a2",
-      "mission": "acceleration",
-      "source_run": "ddt_2027/acceleration_a",
-      "reference": false,
-      "result": "results/historical/ddt_2027-acceleration_a/sequence/summary.json",
-      "pass_tested_checks": false
-    },
-    {
-      "asset": "ddt_2027-acceleration_b.mp4",
-      "bytes": 11087002,
-      "sha256": "024a2b1b11de4afbc93a8126dc0c4cf593b35de4613d08f551d685228b48e567",
-      "mission": "acceleration",
-      "source_run": "ddt_2027/acceleration_b",
-      "reference": false,
-      "result": "results/historical/ddt_2027-acceleration_b/sequence/summary.json",
-      "pass_tested_checks": true
-    },
     {
       "asset": "acceleration.mp4",
       "bytes": 10631612,
@@ -32,26 +12,6 @@
       "pass_tested_checks": true
     },
     {
-      "asset": "ddt_2027-autocross_a.mp4",
-      "bytes": 21647798,
-      "sha256": "a38dd40faea17c725d99a973737740cc56fef685bc294120b961c729efa21db2",
-      "mission": "autocross",
-      "source_run": "ddt_2027/autocross_a",
-      "reference": false,
-      "result": "results/historical/ddt_2027-autocross_a/sequence/summary.json",
-      "pass_tested_checks": true
-    },
-    {
-      "asset": "ddt_2027-autocross_b.mp4",
-      "bytes": 31376446,
-      "sha256": "60a31326752d43ca80bb180170f283d75f4f48a7749567d87784f423abbff6b6",
-      "mission": "autocross",
-      "source_run": "ddt_2027/autocross_b",
-      "reference": false,
-      "result": "results/historical/ddt_2027-autocross_b/sequence/summary.json",
-      "pass_tested_checks": false
-    },
-    {
       "asset": "autocross.mp4",
       "bytes": 22760067,
       "sha256": "a9d2dd456f4f9cc16cdca23b7f5ba5865a14ee0098759e4a7adc7e5bf0da3691",
@@ -59,16 +19,6 @@
       "source_run": "ddt_2027/autocross_c",
       "reference": true,
       "result": "results/reference/autocross/sequence/summary.json",
-      "pass_tested_checks": true
-    },
-    {
-      "asset": "ddt_2027-demonstration_a.mp4",
-      "bytes": 5697082,
-      "sha256": "883a438fc53e1f4db4a1b5eaa53379ad5d2fffbdfebcef18ab4798dcead25197",
-      "mission": "demonstration",
-      "source_run": "ddt_2027/demonstration_a",
-      "reference": false,
-      "result": "results/historical/ddt_2027-demonstration_a/sequence/summary.json",
       "pass_tested_checks": true
     },
     {
@@ -82,76 +32,6 @@
       "pass_tested_checks": true
     },
     {
-      "asset": "ddt_2027-skidpad_a.mp4",
-      "bytes": 5955288,
-      "sha256": "cecb8442c40378e9e93ee100d55f07933cf31b60ffee5a23dca6c65ba41b0c57",
-      "mission": "skidpad",
-      "source_run": "ddt_2027/skidpad_a",
-      "reference": false,
-      "result": "results/historical/ddt_2027-skidpad_a/sequence/summary.json",
-      "pass_tested_checks": false
-    },
-    {
-      "asset": "ddt_2027-skidpad_c.mp4",
-      "bytes": 4947259,
-      "sha256": "4ea11a1de141dbb833921275927b8bf3c86fc76824d6c16e955dd3b17ef833d1",
-      "mission": "skidpad",
-      "source_run": "ddt_2027/skidpad_c",
-      "reference": false,
-      "result": "results/historical/ddt_2027-skidpad_c/sequence/summary.json",
-      "pass_tested_checks": false
-    },
-    {
-      "asset": "ddt_2027-skidpad_d.mp4",
-      "bytes": 23016551,
-      "sha256": "de168056cd5b627ddf43e6fb3859dfcf374ceb6d1440401dc2516ead3851b390",
-      "mission": "skidpad",
-      "source_run": "ddt_2027/skidpad_d",
-      "reference": false,
-      "result": "results/historical/ddt_2027-skidpad_d/sequence/summary.json",
-      "pass_tested_checks": false
-    },
-    {
-      "asset": "ddt_2027-skidpad_e.mp4",
-      "bytes": 28885487,
-      "sha256": "fb03051c784d1137506509705b165de17f0e8ee988bd3b265e9990d94c80c0ff",
-      "mission": "skidpad",
-      "source_run": "ddt_2027/skidpad_e",
-      "reference": false,
-      "result": "results/historical/ddt_2027-skidpad_e/sequence/summary.json",
-      "pass_tested_checks": false
-    },
-    {
-      "asset": "ddt_2027-skidpad_f.mp4",
-      "bytes": 14983990,
-      "sha256": "4330dbb151656225d64182edaa5706064d286dee0a6b3f965cb96cae891cb2aa",
-      "mission": "skidpad",
-      "source_run": "ddt_2027/skidpad_f",
-      "reference": false,
-      "result": "results/historical/ddt_2027-skidpad_f/sequence/summary.json",
-      "pass_tested_checks": false
-    },
-    {
-      "asset": "ddt_2027-trackdrive_a.mp4",
-      "bytes": 59843835,
-      "sha256": "398b127362ed43c6650b4707108809e12471e993013358fbe2f71b280e8521fc",
-      "mission": "trackdrive",
-      "source_run": "ddt_2027/trackdrive_a",
-      "reference": false,
-      "result": "results/historical/ddt_2027-trackdrive_a/sequence/summary.json",
-      "pass_tested_checks": false
-    },
-    {
-      "asset": "ddt_2027-trackdrive_b.mp4",
-      "bytes": 149881270,
-      "sha256": "55e06181e367770f30e3b6655fbe104f31e1168871e780d2a4d7a0f63f869303",
-      "mission": "trackdrive",
-      "source_run": "ddt_2027/trackdrive_b",
-      "reference": false,
-      "result": "results/historical/ddt_2027-trackdrive_b/sequence/summary.json",
-      "pass_tested_checks": true
-    },
-    {
       "asset": "trackdrive.mp4",
       "bytes": 152880374,
       "sha256": "addbdd891ce608c8e7a9d96d4625871c853aeab30a00b88dd380f34f32b48cdb",
@@ -160,56 +40,6 @@
       "reference": true,
       "result": "results/reference/trackdrive/sequence/summary.json",
       "pass_tested_checks": true
-    },
-    {
-      "asset": "ddt_zed_only-skidpad_visual_map_a.mp4",
-      "bytes": 21311041,
-      "sha256": "e9d5232549b20176890e6fcadeaf70646405016ec3f99537a8f6d4ccbf57a2c8",
-      "mission": "skidpad",
-      "source_run": "ddt_zed_only/skidpad_visual_map_a",
-      "reference": false,
-      "result": "results/historical/ddt_zed_only-skidpad_visual_map_a/sequence/summary.json",
-      "pass_tested_checks": false
-    },
-    {
-      "asset": "ddt_zed_only-skidpad_visual_map_b.mp4",
-      "bytes": 25654241,
-      "sha256": "7ed64b583018cc0762d4eb54739628010868318143e1fb8609be264ed2185dc8",
-      "mission": "skidpad",
-      "source_run": "ddt_zed_only/skidpad_visual_map_b",
-      "reference": false,
-      "result": "results/historical/ddt_zed_only-skidpad_visual_map_b/sequence/summary.json",
-      "pass_tested_checks": false
-    },
-    {
-      "asset": "ddt_zed_only-skidpad_visual_map_c.mp4",
-      "bytes": 52034218,
-      "sha256": "87ddf6e1c12acf5174db3df79754cd48f6696cf68f94acbfb2977f3e7cb1430d",
-      "mission": "skidpad",
-      "source_run": "ddt_zed_only/skidpad_visual_map_c",
-      "reference": false,
-      "result": "results/historical/ddt_zed_only-skidpad_visual_map_c/sequence/summary.json",
-      "pass_tested_checks": true
-    },
-    {
-      "asset": "ddt_zed_only-skidpad_visual_map_d.mp4",
-      "bytes": 29779658,
-      "sha256": "1ed437e23d452e89d0c02d0324467f457804af7e22fc6c2e8e754ded418018b7",
-      "mission": "skidpad",
-      "source_run": "ddt_zed_only/skidpad_visual_map_d",
-      "reference": false,
-      "result": "results/historical/ddt_zed_only-skidpad_visual_map_d/sequence/summary.json",
-      "pass_tested_checks": false
-    },
-    {
-      "asset": "ddt_zed_only-skidpad_visual_map_e.mp4",
-      "bytes": 16981295,
-      "sha256": "8e09bf4e92468b4519e1c963ce0e8662fc9dfe2a1fc1e42e2f01a89563ac3453",
-      "mission": "skidpad",
-      "source_run": "ddt_zed_only/skidpad_visual_map_e",
-      "reference": false,
-      "result": "results/historical/ddt_zed_only-skidpad_visual_map_e/sequence/summary.json",
-      "pass_tested_checks": false
     },
     {
       "asset": "skidpad.mp4",

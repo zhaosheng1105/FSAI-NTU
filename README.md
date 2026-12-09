@@ -13,9 +13,8 @@ The four scored driving missions have passing FSDS reference runs. Autonomous De
 - Allow about 12 GB of disk space. Setup downloads a 600 MB FSDS package, a 52 MB detector checkpoint, and the PyTorch CUDA wheels. Prefer a short local checkout path such as `D:\FSAI-NTU`.
 
 ```powershell
-git clone https://github.com/zhaosheng1105/FSAI-NTU.git
+git clone --depth 1 --branch zed2i-ddt-v1.2 https://github.com/zhaosheng1105/FSAI-NTU.git
 cd FSAI-NTU
-git switch --detach zed2i-ddt-v1.1
 pwsh -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
 ```
 
@@ -52,20 +51,20 @@ Each run writes `config/settings.json`, `camera.json`, and `track.csv`. Its `seq
 
 | Reference run | FSDS result | Stop past finish | Video and record |
 | --- | --- | ---: | --- |
-| Acceleration | 75 m, zero cone hits | 4.56 m | [Video](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-ddt-v1/acceleration.mp4) · [Record](results/reference/acceleration/sequence/summary.json) |
-| Skidpad | Right, right, left, left, zero cone hits, 0.59 m pose RMSE | 2.61 m | [Video](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-ddt-v1/skidpad.mp4) · [Record](results/reference/skidpad/sequence/summary.json) |
-| Skidpad repeat | Same lap order, zero cone hits, 0.50 m pose RMSE | 2.97 m | [Video](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-ddt-v1/skidpad-repeat.mp4) · [Record](results/reference/skidpad-repeat/sequence/summary.json) |
-| Autocross / Sprint | One lap, zero cone hits | 5.08 m | [Video](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-ddt-v1/autocross.mp4) · [Record](results/reference/autocross/sequence/summary.json) |
-| Trackdrive | Ten laps, zero cone hits | 5.27 m | [Video](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-ddt-v1/trackdrive.mp4) · [Record](results/reference/trackdrive/sequence/summary.json) |
-| Autonomous Demonstration | Steering sweep, service stop, second drive, stop after a simulated emergency brake request | — | [Video](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-ddt-v1/demonstration.mp4) · [Record](results/reference/demonstration/sequence/summary.json) |
+| Acceleration | 75 m, zero cone hits | 4.56 m | [Video](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-ddt-v1.2/acceleration.mp4) · [Record](results/reference/acceleration/sequence/summary.json) |
+| Skidpad | Right, right, left, left, zero cone hits, 0.59 m pose RMSE | 2.61 m | [Video](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-ddt-v1.2/skidpad.mp4) · [Record](results/reference/skidpad/sequence/summary.json) |
+| Skidpad repeat | Same lap order, zero cone hits, 0.50 m pose RMSE | 2.97 m | [Video](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-ddt-v1.2/skidpad-repeat.mp4) · [Record](results/reference/skidpad-repeat/sequence/summary.json) |
+| Autocross / Sprint | One lap, zero cone hits | 5.08 m | [Video](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-ddt-v1.2/autocross.mp4) · [Record](results/reference/autocross/sequence/summary.json) |
+| Trackdrive | Ten laps, zero cone hits | 5.27 m | [Video](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-ddt-v1.2/trackdrive.mp4) · [Record](results/reference/trackdrive/sequence/summary.json) |
+| Autonomous Demonstration | Steering sweep, service stop, second drive, stop after a simulated emergency brake request | — | [Video](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-ddt-v1.2/demonstration.mp4) · [Record](results/reference/demonstration/sequence/summary.json) |
 
-The [video release](https://github.com/zhaosheng1105/FSAI-NTU/releases/tag/zed2i-ddt-v1) includes 23 original recordings, including historical trials. Use the [video manifest](results/video_manifest.json) to find the corresponding run and SHA-256 hash. The following GitHub CLI command downloads all 23 videos, about 836 MB in total.
+The [video release](https://github.com/zhaosheng1105/FSAI-NTU/releases/tag/zed2i-ddt-v1.2) contains the six reference recordings in the table. The [video manifest](results/video_manifest.json) links each recording to its run and SHA-256 hash. The following GitHub CLI command downloads all six videos.
 
 ```powershell
-gh release download zed2i-ddt-v1 -R zhaosheng1105/FSAI-NTU --pattern '*.mp4' --dir results/videos
+gh release download zed2i-ddt-v1.2 -R zhaosheng1105/FSAI-NTU --pattern '*.mp4' --dir results/videos
 ```
 
-Reproduction means running the pinned software and applying the same acceptance checks. FSDS renders frames and advances physics in real time, so frame times, trajectories, and localization errors vary. After a clean installation and a 10.25 Hz offscreen probe, Acceleration, Skidpad, Autocross, and the virtual Demonstration passed. Trackdrive suffered another camera-rate drop to about 1.6 Hz and ended after two laps. The ten-lap passing video is from the reference run. [Clean-install checks and repeat records](results/clean-install/README.md)
+Reproduction means running the pinned software and applying the same acceptance checks. FSDS renders frames and advances physics in real time, so frame times, trajectories, and localization errors vary. See the [rules audit](docs/2027-ddt-rules-audit.md) for the scope of the simulator evidence.
 
 ## 4. Code map
 
@@ -83,9 +82,3 @@ On Skidpad, the repeated pattern of cones can confuse localization along the cir
 - **Missing game files or global shader library.** Check `runs/fsds_runtime/FSOnline/Content/Paks/FSOnline-WindowsNoEditor.pak`. Setup validates both the PAK and the executable.
 - **FSDS RPC unavailable.** Read `config/runtime.log` in the run directory. Check the Vulkan driver and whether another FSDS instance has the default port 41451. The FSDS archive includes an Unreal prerequisite installer under `runs/fsds_runtime/Engine/Extras/Redist/en-us/`.
 - **Skidpad exits before completing four laps.** Check `end_reason`, `mean_camera_hz`, and `verified_finish_count` in `summary.json`. Use CUDA inference and the default offscreen mode. Close other FSDS instances and let large downloads or sync jobs finish before testing.
-
-Use this short command to measure camera throughput. It stops at the 12-second time limit.
-
-```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_fsds_capture.ps1 -RunDir runs\fps-check -Mission skidpad -VisionControl -Imu -SkidpadVisualMap -Speed 1.85 -FPS 12 -Frames 145 -Duration 12 -CaptureWidth 960 -CaptureHeight 540 -DisparityWidth 512 -DetectorSize 640
-```
