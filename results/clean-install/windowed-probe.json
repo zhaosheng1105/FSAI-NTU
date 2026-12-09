@@ -1,0 +1,73 @@
+{
+  "event": "skidpad",
+  "pass_tested_checks": false,
+  "end_reason": "time_limit",
+  "simulated_as_finished": false,
+  "staging_offset_m": 15.00048675653584,
+  "staging_target_m": 15.0,
+  "expected_finish_count": 4,
+  "verified_finish_count": 0,
+  "start_s": 8.676979380265974,
+  "crossings_s": [],
+  "traverse_order": [],
+  "timed_s": null,
+  "finish_s": null,
+  "stopped": false,
+  "stop_past_line_m": null,
+  "stop_limit_m": 25.0,
+  "cone_hits": 0,
+  "outside_center_frames": 0,
+  "cross_track_p95_m": 0.1113585286592436,
+  "progress_m": 20.818669224671332,
+  "visual_laps": 0,
+  "visual_gates": [
+    {
+      "t_s": 9.0311809,
+      "observations": 37,
+      "travel_m": 15.89506957169348
+    }
+  ],
+  "estimated_skidpad_order": [],
+  "verified_gate_events_onboard": [],
+  "skidpad_gate_observations": 23,
+  "skidpad_visual_map": {
+    "map_cones": 40,
+    "fitted_frames": 76,
+    "median_associations": 8.0,
+    "gate_observations": 27,
+    "observed_inner_ring_phases_rad": [
+      -0.029714333901106817,
+      -0.013681367834986484
+    ],
+    "frames_with_inner_sector_matches": 57
+  },
+  "skidpad_arc_inset_m": 0.4,
+  "conflicting_request_frames": 0,
+  "rejected_stereo_pairs": 0,
+  "frames": 77,
+  "duration_s": 12.0020315,
+  "target_speed_m_s": 1.85,
+  "mean_camera_hz": 6.3322613342582885,
+  "pose": {
+    "tracked_frames": 77,
+    "frames": 77,
+    "coverage": 1.0,
+    "gt_matched_frames": 77,
+    "position_rmse_m": 0.32328899468965633,
+    "lateral_rmse_m": 0.22149431198988487,
+    "heading_rmse_deg": 1.4378063624533004,
+    "last_tracked_position_error_m": 0.41199615496346625
+  },
+  "state_counts": {
+    "skidpad_visual_map": 77
+  },
+  "causal_loop_closures": [],
+  "imu": {
+    "samples": 876,
+    "mean_unique_hz": 64.6430477026463,
+    "reader_error": null,
+    "gyro_z_bias_rad_s": 2.2911265659786295e-05,
+    "forward_bias_m_s2": -0.0024427662137895823,
+    "unavailable_intervals": 0
+  }
+}

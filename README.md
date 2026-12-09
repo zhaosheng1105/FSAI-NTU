@@ -5,7 +5,7 @@
 ## 1. 安装
 
 - 64 位 Windows、Git、PowerShell 7、64 位 Python 3.12。参考运行使用 Python 3.12.14。已装 `uv` 时，可以执行 `uv python install 3.12.14`。
-- FSDS 需要支持 Vulkan 的显卡和驱动。计分复现使用 NVIDIA GPU、支持 CUDA 12.6 的驱动和 PyTorch 2.6.0 的 CUDA 12.6 wheel。
+- FSDS 需要支持 Vulkan 的显卡和驱动。参考机器使用 Windows 11 和 RTX 4060 Laptop GPU，计分配置使用 PyTorch 2.6.0 的 CUDA 12.6 wheel 及兼容的 NVIDIA 驱动。
 - 初次安装会下载约 600 MB 的 FSDS、52 MB 的模型和 PyTorch CUDA 依赖。预留约 12 GB 磁盘空间。建议把检出目录放在本地短路径，例如 `D:\FSAI-NTU`。
 
 ```powershell
@@ -57,7 +57,15 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File .\run_ddt.ps1 -Mission all
 
 完整验证视频与历史调试视频在 [GitHub Release](https://github.com/zhaosheng1105/FSAI-NTU/releases/tag/zed2i-ddt-v1)。[视频索引与哈希](results/video_manifest.json) 可将每个 MP4 对应到原始运行和随仓库提供的日志。历史结果保留当时版本的记录。复现命令使用交接版代码与预设。
 
+如已安装 GitHub CLI，可批量下载所有原始 MP4。下载时会使用约 836 MB 流量。
+
+```powershell
+gh release download zed2i-ddt-v1 -R zhaosheng1105/FSAI-NTU --pattern '*.mp4' --dir results/videos
+```
+
 复现以完成赛项与通过裁判检查为准。FSDS 的图像采样与车辆物理实时运行，实际帧率、轨迹、过线时刻和 RMSE 会随机器负载和每次采样变化。发布的 MP4 和原始记录可以按哈希核对。实车 EBS、RES、VCU 与比赛现场验收另行验证。
+
+交接时，我用空目录重新安装了锁定依赖，下载并校验了 FSDS 与权重，再启动五项流程。第一轮环境检查只有约 1.8 Hz，Acceleration 和 Demonstration 通过，Skidpad 与 Autocross 在弯道失效，Trackdrive 提前中止用于性能诊断。 [干净环境检查记录](results/clean-install/README.md)
 
 ## 4. 代码从哪里读
 
@@ -74,4 +82,10 @@ Skidpad 调试时，重复分布的同色锥桶使定位沿圆周滑动。这样
 
 - **Missing game files / global shader library**。确认 `runs/fsds_runtime/FSOnline/Content/Paks/FSOnline-WindowsNoEditor.pak` 完整存在。复制单个 EXE 无法运行。安装脚本会检查 PAK 和启动 EXE 的 SHA-256。
 - **FSDS RPC unavailable**。查看本次运行目录下的 `config/runtime.log`，确认 Vulkan 驱动可用并关闭占用 41451 端口的旧 FSDS 实例。上游包自带的 UE4 运行库安装程序位于 `runs/fsds_runtime/Engine/Extras/Redist/en-us/UE4PrereqSetup_x64.exe`。
-- **Skidpad 途中退出**。看 `summary.json` 的 `end_reason`、`mean_camera_hz` 和 `verified_finish_count`。1.85 m/s 的两趟参考运行实际图像频率约 9.6 和 9.9 Hz。确保 GPU 推理生效，然后以默认后台模式重试。
+- **Skidpad 途中退出**。看 `summary.json` 的 `end_reason`、`mean_camera_hz` 和 `verified_finish_count`。1.85 m/s 的两趟参考运行实际图像频率约 9.6 和 9.9 Hz。使用 CUDA 配置和默认后台模式，关闭其他 FSDS 实例，等大文件安装或同步结束后再测。
+
+可先跑 12 秒后台探测，检查实际取图频率。此命令会在时间上限停下：
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_fsds_capture.ps1 -RunDir runs\fps-check -Mission skidpad -VisionControl -Imu -SkidpadVisualMap -Speed 1.85 -FPS 12 -Frames 145 -Duration 12 -CaptureWidth 960 -CaptureHeight 540 -DisparityWidth 512 -DetectorSize 640
+```
