@@ -1,0 +1,83 @@
+{
+  "event": "skidpad",
+  "pass_tested_checks": false,
+  "end_reason": "sustained_out_of_lane",
+  "simulated_as_finished": false,
+  "staging_offset_m": 15.000413349677999,
+  "staging_target_m": 15.0,
+  "expected_finish_count": 4,
+  "verified_finish_count": 1,
+  "start_s": 7.675055796283336,
+  "crossings_s": [
+    36.353480146015315
+  ],
+  "traverse_order": [
+    "right"
+  ],
+  "timed_s": null,
+  "finish_s": null,
+  "stopped": false,
+  "stop_past_line_m": null,
+  "stop_limit_m": 25.0,
+  "cone_hits": 5,
+  "outside_center_frames": 7,
+  "cross_track_p95_m": 1.3092148310994167,
+  "progress_m": 137.80284449038658,
+  "visual_laps": 2,
+  "visual_gates": [
+    {
+      "t_s": 8.1414898,
+      "observations": 43,
+      "travel_m": 14.430876456911747
+    }
+  ],
+  "estimated_skidpad_order": [
+    "right",
+    "right"
+  ],
+  "conflicting_request_frames": 0,
+  "frames": 456,
+  "duration_s": 64.8958272,
+  "target_speed_m_s": 2.5,
+  "mean_camera_hz": 7.011236617691191,
+  "pose": {
+    "tracked_frames": 456,
+    "frames": 456,
+    "coverage": 1.0,
+    "gt_matched_frames": 456,
+    "position_rmse_m": 4.081879095662021,
+    "lateral_rmse_m": 2.375316447549291,
+    "heading_rmse_deg": 10.507212716615031,
+    "last_tracked_position_error_m": 1.634358277366509
+  },
+  "state_counts": {
+    "origin": 1,
+    "vision_imu": 452,
+    "imu_bridge": 3
+  },
+  "causal_loop_closures": [
+    {
+      "time_s": 33.6800506,
+      "matched_time_s": 6.209131,
+      "inliers": 47
+    },
+    {
+      "time_s": 44.0900228,
+      "matched_time_s": 14.6329214,
+      "inliers": 219
+    },
+    {
+      "time_s": 54.5548488,
+      "matched_time_s": 25.2768836,
+      "inliers": 118
+    }
+  ],
+  "imu": {
+    "samples": 4284,
+    "mean_unique_hz": 64.51585925447901,
+    "reader_error": null,
+    "gyro_z_bias_rad_s": 0.00037456696736626327,
+    "forward_bias_m_s2": 0.004618629813194275,
+    "unavailable_intervals": 0
+  }
+}

@@ -1,0 +1,9 @@
+.venv/
+runs/
+.cache/
+__pycache__/
+*.pyc
+*.pt
+*.onnx
+*.mp4
+.env

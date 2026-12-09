@@ -1,0 +1,109 @@
+{
+  "event": "skidpad",
+  "pass_tested_checks": true,
+  "end_reason": "mission_finished",
+  "simulated_as_finished": true,
+  "staging_offset_m": 15.000413098200855,
+  "staging_target_m": 15.0,
+  "expected_finish_count": 4,
+  "verified_finish_count": 4,
+  "start_s": 8.905645297021241,
+  "crossings_s": [
+    45.113613233606145,
+    82.2181060557756,
+    118.77931095902518,
+    155.7304965690128
+  ],
+  "traverse_order": [
+    "right",
+    "right",
+    "left",
+    "left"
+  ],
+  "timed_s": 37.02783921607853,
+  "finish_s": 155.7304965690128,
+  "stopped": true,
+  "stop_past_line_m": 2.965092663259817,
+  "stop_limit_m": 25.0,
+  "cone_hits": 0,
+  "outside_center_frames": 0,
+  "cross_track_p95_m": 0.3616047975086793,
+  "progress_m": 250.56630352871883,
+  "visual_laps": 4,
+  "visual_gates": [
+    {
+      "t_s": 9.3127865,
+      "observations": 77,
+      "travel_m": 16.17299537824549
+    }
+  ],
+  "estimated_skidpad_order": [
+    "right",
+    "right",
+    "left",
+    "left"
+  ],
+  "verified_gate_events_onboard": [
+    {
+      "t_s": 44.9615989,
+      "side": "right",
+      "direction_cosine": 0.9860502679004283
+    },
+    {
+      "t_s": 82.0552867,
+      "side": "right",
+      "direction_cosine": 0.9818594106403632
+    },
+    {
+      "t_s": 118.6332215,
+      "side": "left",
+      "direction_cosine": 0.984617767208281
+    },
+    {
+      "t_s": 155.5635757,
+      "side": "left",
+      "direction_cosine": 0.9831208676035684
+    }
+  ],
+  "skidpad_gate_observations": 37,
+  "skidpad_visual_map": {
+    "map_cones": 124,
+    "fitted_frames": 1574,
+    "median_associations": 5.0,
+    "gate_observations": 48,
+    "observed_inner_ring_phases_rad": [
+      -0.036390550823874955,
+      0.029977818221161502
+    ],
+    "frames_with_inner_sector_matches": 1497
+  },
+  "skidpad_arc_inset_m": 0.4,
+  "conflicting_request_frames": 0,
+  "rejected_stereo_pairs": 0,
+  "frames": 1575,
+  "duration_s": 159.5155232,
+  "target_speed_m_s": 1.85,
+  "mean_camera_hz": 9.867378223914448,
+  "pose": {
+    "tracked_frames": 1575,
+    "frames": 1575,
+    "coverage": 1.0,
+    "gt_matched_frames": 1575,
+    "position_rmse_m": 0.5049637482552215,
+    "lateral_rmse_m": 0.37027694037514536,
+    "heading_rmse_deg": 1.7945014949215874,
+    "last_tracked_position_error_m": 0.15137970755961175
+  },
+  "state_counts": {
+    "skidpad_visual_map": 1575
+  },
+  "causal_loop_closures": [],
+  "imu": {
+    "samples": 10267,
+    "mean_unique_hz": 63.77476176496985,
+    "reader_error": null,
+    "gyro_z_bias_rad_s": -8.704366337042302e-05,
+    "forward_bias_m_s2": -0.005206635687500238,
+    "unavailable_intervals": 1
+  }
+}

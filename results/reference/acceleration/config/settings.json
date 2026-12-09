@@ -1,0 +1,73 @@
+{
+  "SettingsVersion": 1.2,
+  "RpcEnabled": true,
+  "LocalHostIp": "127.0.0.1",
+  "ApiServerPort": 41452,
+  "ViewMode": "NoDisplay",
+  "PawnPaths": {
+    "DefaultCar": {
+      "PawnBP": "Class'/AirSim/VehicleAdv/Cars/AdsDv/AdsDv_Pawn.AdsDv_Pawn_C'"
+    }
+  },
+  "Vehicles": {
+    "FSCar": {
+      "AllowAPIAlways": true,
+      "EnableCollisions": true,
+      "X": 0,
+      "Y": 0,
+      "Z": 0,
+      "Cameras": {
+        "rgb_left": {
+          "CaptureSettings": [
+            {
+              "ImageType": 0,
+              "Width": 960,
+              "Height": 540,
+              "FOV_Degrees": 88,
+              "MotionBlurAmount": 0,
+              "AutoExposureSpeed": 20
+            }
+          ],
+          "X": 1.45,
+          "Y": 0.06,
+          "Z": 0.85,
+          "Pitch": 0,
+          "Roll": 0,
+          "Yaw": 0
+        },
+        "rgb_right": {
+          "CaptureSettings": [
+            {
+              "ImageType": 0,
+              "Width": 960,
+              "Height": 540,
+              "FOV_Degrees": 88,
+              "MotionBlurAmount": 0,
+              "AutoExposureSpeed": 20
+            }
+          ],
+          "X": 1.45,
+          "Y": -0.06,
+          "Z": 0.85,
+          "Pitch": 0,
+          "Roll": 0,
+          "Yaw": 0
+        }
+      },
+      "Sensors": {
+        "Imu": {
+          "SensorType": 2,
+          "Enabled": true
+        },
+        "Gps": {
+          "SensorType": 3,
+          "Enabled": false
+        },
+        "Gss": {
+          "SensorType": 7,
+          "Enabled": false
+        }
+      }
+    }
+  }
+}

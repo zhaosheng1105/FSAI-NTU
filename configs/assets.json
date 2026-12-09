@@ -1,0 +1,14 @@
+{
+  "fsds": {
+    "url": "https://github.com/FS-Driverless/Formula-Student-Driverless-Simulator/releases/download/v2.2.0/fsds-v2.2.0-windows.zip",
+    "sha256": "28f01fdb1fe560bb3d35b05c16c761363e39707759245e59839ac62f9c8c0201",
+    "files": {
+      "FSOnline/Binaries/Win64/Blocks.exe": "a63bbdd5506fb53e89e30fccb37766352acbd69fbecf5a5321916653cdfd4d77",
+      "FSOnline/Content/Paks/FSOnline-WindowsNoEditor.pak": "d8d9e5f0f4665e803990b15baea0da0195ca1b73f67435171927e48ecfec97a2"
+    }
+  },
+  "weights": {
+    "url": "https://raw.githubusercontent.com/Zawar92/YOLOv5_FOSOCO_Dataset/4ca67cd31555158ae45ca4e6814db8670147d582/datasets/yolov8/train_complete/weights/best.pt",
+    "sha256": "43ebf180e8aa3712d284e6a3fbc218b5d95ec53ae80723b2319f3016f43af1b1"
+  }
+}

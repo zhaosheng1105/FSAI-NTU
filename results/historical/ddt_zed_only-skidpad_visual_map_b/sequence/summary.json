@@ -1,0 +1,97 @@
+{
+  "event": "skidpad",
+  "pass_tested_checks": false,
+  "end_reason": "sustained_out_of_lane",
+  "simulated_as_finished": false,
+  "staging_offset_m": 15.000429557174202,
+  "staging_target_m": 15.0,
+  "expected_finish_count": 4,
+  "verified_finish_count": 2,
+  "start_s": 8.168850844321039,
+  "crossings_s": [
+    41.602889623796244,
+    76.21120454336214
+  ],
+  "traverse_order": [
+    "right",
+    "right"
+  ],
+  "timed_s": null,
+  "finish_s": null,
+  "stopped": false,
+  "stop_past_line_m": null,
+  "stop_limit_m": 25.0,
+  "cone_hits": 6,
+  "outside_center_frames": 3,
+  "cross_track_p95_m": 0.5596494472004654,
+  "progress_m": 147.45514558298038,
+  "visual_laps": 2,
+  "visual_gates": [
+    {
+      "t_s": 8.4792758,
+      "observations": 54,
+      "travel_m": 15.906384523764842
+    },
+    {
+      "t_s": 41.6600364,
+      "observations": 7,
+      "travel_m": 73.65356605288827
+    }
+  ],
+  "estimated_skidpad_order": [
+    "right",
+    "right"
+  ],
+  "verified_gate_events_onboard": [
+    {
+      "t_s": 41.576444,
+      "side": "right",
+      "direction_cosine": 0.9867553234923082
+    },
+    {
+      "t_s": 78.9287584,
+      "side": "right",
+      "direction_cosine": 0.991489097120129
+    }
+  ],
+  "skidpad_gate_observations": 33,
+  "skidpad_visual_map": {
+    "map_cones": 134,
+    "fitted_frames": 799,
+    "median_associations": 5.0,
+    "gate_observations": 47,
+    "observed_inner_ring_phases_rad": [
+      -0.039926030001283974,
+      -0.014173715916521406
+    ],
+    "frames_with_inner_sector_matches": 471
+  },
+  "conflicting_request_frames": 0,
+  "rejected_stereo_pairs": 0,
+  "frames": 811,
+  "duration_s": 81.9520101,
+  "target_speed_m_s": 2.1,
+  "mean_camera_hz": 9.883833221559993,
+  "pose": {
+    "tracked_frames": 811,
+    "frames": 811,
+    "coverage": 1.0,
+    "gt_matched_frames": 811,
+    "position_rmse_m": 1.7051467026143374,
+    "lateral_rmse_m": 0.6209233498866951,
+    "heading_rmse_deg": 11.484021020030204,
+    "last_tracked_position_error_m": 6.5254868414998795
+  },
+  "state_counts": {
+    "skidpad_visual_map": 811
+  },
+  "causal_loop_closures": [],
+  "imu": {
+    "samples": 5368,
+    "mean_unique_hz": 64.02804007743964,
+    "reader_error": null,
+    "gyro_z_bias_rad_s": 0.0002555756364017725,
+    "forward_bias_m_s2": 0.0011285935761407018,
+    "unavailable_intervals": 0
+  }
+}

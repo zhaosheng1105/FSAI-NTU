@@ -1,0 +1,16 @@
+{
+  "defaults": {
+    "FPS": 12,
+    "CaptureWidth": 960,
+    "CaptureHeight": 540,
+    "DisparityWidth": 640,
+    "DetectorSize": 640
+  },
+  "missions": {
+    "acceleration": {"Speed": 3.0, "Frames": 1200, "Duration": 95},
+    "skidpad": {"Speed": 1.85, "Frames": 2850, "Duration": 245, "DisparityWidth": 512, "SkidpadVisualMap": true},
+    "autocross": {"Speed": 3.2, "Frames": 1100, "Duration": 95},
+    "trackdrive": {"Speed": 3.2, "Frames": 5600, "Duration": 530},
+    "demonstration": {"Speed": 2.6, "Frames": 1000, "Duration": 80}
+  }
+}
