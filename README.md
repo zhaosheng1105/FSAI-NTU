@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-Windows closed-loop FSDS validation with native ZED SDK Gen3 stereo–IMU localization and YOLOv8m cone detection. The same pipeline runs every supported mission. It starts each run with fresh state.
+Windows closed-loop FSDS validation with native ZED SDK Gen3 localization and YOLOv8m cone detection. The sensor configuration represents one ZED 2i with its stereo cameras and onboard IMU. The same pipeline runs every supported mission and starts each run with fresh state.
 
 ## Simulation results and recordings
 
@@ -45,7 +45,7 @@ Select an animated preview to open the full recording.
 Use 64-bit Windows, PowerShell 7, Python 3.12 and a CUDA-capable NVIDIA GPU with Vulkan and DirectML support. Install Stereolabs **ZED SDK 5.6.1 for CUDA 12 / TensorRT 10** and its CUDA prerequisites. If the SDK is in a custom location, set `$env:ZED_SDK_ROOT_DIR` to its installation directory. [SDK download](https://www.stereolabs.com/developers/release) · [Windows installation](https://docs.stereolabs.com/docs/development/zed-sdk/windows/)
 
 ```powershell
-git clone --depth 1 --branch zed2i-gen3-autocross https://github.com/zhaosheng1105/FSAI-NTU.git
+git clone --depth 1 --branch zed2i-only-ddt https://github.com/zhaosheng1105/FSAI-NTU.git
 cd FSAI-NTU
 pwsh -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
 ```

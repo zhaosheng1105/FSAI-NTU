@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-本分支用 ZED SDK 的 Gen3 原生双目惯性定位和 YOLOv8m 锥桶检测，在 Windows 上闭环验证 FSDS 的 DDT 赛项。每次启动都会重新初始化定位和赛道观测。
+本分支用 ZED SDK 的 Gen3 原生定位和 YOLOv8m 锥桶检测，在 Windows 上闭环验证 FSDS 的 DDT 赛项。传感器配置对应单台 ZED 2i 的双目和内置 IMU。每次启动都会重新初始化定位和赛道观测。
 
 ## 仿真结果与录像
 
@@ -45,7 +45,7 @@
 使用 64 位 Windows、PowerShell 7、Python 3.12 和支持 CUDA、Vulkan 与 DirectML 的 NVIDIA GPU。先安装 ZED SDK 5.6.1 的 CUDA 12 / TensorRT 10 版本，再运行下面的命令。安装脚本下载并校验 FSDS 与模型，导出 FP32 ONNX，并安装 DirectML、SDK Python 绑定和模拟相机发流库。 [英文安装说明](README.md#install-on-windows)
 
 ```powershell
-git clone --depth 1 --branch zed2i-gen3-autocross https://github.com/zhaosheng1105/FSAI-NTU.git
+git clone --depth 1 --branch zed2i-only-ddt https://github.com/zhaosheng1105/FSAI-NTU.git
 cd FSAI-NTU
 pwsh -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
 pwsh -NoProfile -ExecutionPolicy Bypass -File .\run_ddt.ps1 -Mission all -OnnxDevice 0
