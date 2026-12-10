@@ -14,29 +14,31 @@ Windows closed-loop FSDS validation with native ZED SDK Gen3 stereo–IMU locali
 | Trackdrive | 10 laps finished | 416.04 | 0.78 | 5027/5028 | [JSON](results/gen3-ddt/trackdrive/sequence/summary.json) · [Video](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/trackdrive.mp4) |
 | Autonomous Demonstration | Motion sequence passed | — | 0.11 | 215/215 | [JSON](results/gen3-ddt/demonstration/sequence/summary.json) · [Video](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/demonstration.mp4) |
 
+Select an animated preview to open the full recording.
+
 [Per-frame evidence and trajectories](results/gen3-ddt/README.md)
 
 [Five consecutive Autocross runs with frame timing and host load](results/gen3-ddt/autocross-repeat.md)
 
 ### Acceleration
 
-[![Acceleration](results/gen3-ddt/acceleration/preview.jpg)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/acceleration.mp4)
+[![Acceleration](results/gen3-ddt/acceleration/preview.gif)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/acceleration.mp4)
 
 ### Skidpad
 
-[![Skidpad](results/gen3-ddt/skidpad/preview.jpg)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/skidpad.mp4)
+[![Skidpad](results/gen3-ddt/skidpad/preview.gif)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/skidpad.mp4)
 
 ### Autocross
 
-[![Autocross](results/gen3-ddt/autocross/preview.jpg)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/autocross.mp4)
+[![Autocross](results/gen3-ddt/autocross/preview.gif)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/autocross.mp4)
 
 ### Trackdrive
 
-[![Trackdrive](results/gen3-ddt/trackdrive/preview.jpg)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/trackdrive.mp4)
+[![Trackdrive](results/gen3-ddt/trackdrive/preview.gif)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/trackdrive.mp4)
 
 ### Autonomous Demonstration
 
-[![Autonomous Demonstration](results/gen3-ddt/demonstration/preview.jpg)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/demonstration.mp4)
+[![Autonomous Demonstration](results/gen3-ddt/demonstration/preview.gif)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/demonstration.mp4)
 
 ## Install on Windows
 

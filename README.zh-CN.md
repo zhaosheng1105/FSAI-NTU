@@ -14,29 +14,31 @@
 | Trackdrive | 10 圈完赛 | 416.04 | 0.78 | 5027/5028 | [JSON](results/gen3-ddt/trackdrive/sequence/summary.json) · [录像](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/trackdrive.mp4) |
 | 自主驾驶演示 | 演示序列通过 | — | 0.11 | 215/215 | [JSON](results/gen3-ddt/demonstration/sequence/summary.json) · [录像](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/demonstration.mp4) |
 
+点击赛项的动图可打开完整录像。
+
 [逐帧记录和轨迹](results/gen3-ddt/README.md)
 
 [Autocross 五次连续复测的帧率与负载记录](results/gen3-ddt/autocross-repeat.md)
 
 ### 直线加速
 
-[![直线加速](results/gen3-ddt/acceleration/preview.jpg)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/acceleration.mp4)
+[![直线加速](results/gen3-ddt/acceleration/preview.gif)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/acceleration.mp4)
 
 ### 八字绕环
 
-[![八字绕环](results/gen3-ddt/skidpad/preview.jpg)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/skidpad.mp4)
+[![八字绕环](results/gen3-ddt/skidpad/preview.gif)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/skidpad.mp4)
 
 ### Autocross / Sprint
 
-[![Autocross / Sprint](results/gen3-ddt/autocross/preview.jpg)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/autocross.mp4)
+[![Autocross / Sprint](results/gen3-ddt/autocross/preview.gif)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/autocross.mp4)
 
 ### Trackdrive
 
-[![Trackdrive](results/gen3-ddt/trackdrive/preview.jpg)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/trackdrive.mp4)
+[![Trackdrive](results/gen3-ddt/trackdrive/preview.gif)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/trackdrive.mp4)
 
 ### 自主驾驶演示
 
-[![自主驾驶演示](results/gen3-ddt/demonstration/preview.jpg)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/demonstration.mp4)
+[![自主驾驶演示](results/gen3-ddt/demonstration/preview.gif)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/demonstration.mp4)
 
 ## 安装和运行
 
