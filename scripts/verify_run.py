@@ -10,7 +10,7 @@ FINISH_COUNTS = {"acceleration": 1, "skidpad": 4, "autocross": 1, "trackdrive": 
 SKIDPAD_ORDER = ["right", "right", "left", "left"]
 
 
-def failures(run, mission):
+def failures(run, mission, require_gen3=False):
     config = json.loads((run / "config/settings.json").read_text(encoding="utf-8"))
     summary = json.loads((run / "sequence/summary.json").read_text(encoding="utf-8"))
     car = next(iter(config["Vehicles"].values()))
@@ -36,6 +36,12 @@ def failures(run, mission):
             summary["traverse_order"] == summary["estimated_skidpad_order"] == SKIDPAD_ORDER)
         checks["stationary within 25 m of the finish"] = (
             summary["stopped"] and 0 <= summary["stop_past_line_m"] <= 25)
+    if require_gen3:
+        sdk = summary.get("zed_gen3", {})
+        checks["native Gen3 IMU fusion and matched camera calibration"] = (
+            sdk.get("mode") == "GEN_3" and sdk.get("imu_fusion") and sdk.get("calibration_matches_source"))
+        checks["VISUAL INERTIAL localization in the driving loop"] = (
+            sdk.get("control_fusion_states", {}).get("VISUAL INERTIAL", 0) > 0)
     for label, pass_check in checks.items():
         if not pass_check:
             yield label
@@ -45,8 +51,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
     parser.add_argument("--mission", required=True, choices=[*FINISH_COUNTS, "demonstration"])
+    parser.add_argument("--require-gen3", action="store_true")
     opts = parser.parse_args()
-    unpassed = list(failures(opts.run, opts.mission))
+    unpassed = list(failures(opts.run, opts.mission, opts.require_gen3))
     if unpassed:
         print(f"FAIL {opts.mission}: {', '.join(unpassed)}", file=sys.stderr)
         return 1

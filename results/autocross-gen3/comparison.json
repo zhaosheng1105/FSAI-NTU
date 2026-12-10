@@ -1,0 +1,245 @@
+{
+  "matched_detector": {
+    "Gen3 VIO": {
+      "event": "autocross",
+      "pass_tested_checks": true,
+      "end_reason": "mission_finished",
+      "simulated_as_finished": true,
+      "staging_offset_m": 6.000439151746978,
+      "staging_target_m": 6.0,
+      "expected_finish_count": 1,
+      "verified_finish_count": 1,
+      "start_s": 3.53160354497069,
+      "crossings_s": [
+        52.51942246197077
+      ],
+      "traverse_order": [],
+      "timed_s": 48.98781891700008,
+      "finish_s": 52.51942246197077,
+      "stopped": true,
+      "stop_past_line_m": 4.084295193199009,
+      "stop_limit_m": 30.0,
+      "cone_hits": 0,
+      "outside_center_frames": 0,
+      "cross_track_p95_m": 0.34293054618552715,
+      "progress_m": 148.69226124596292,
+      "visual_laps": 1,
+      "visual_gates": [
+        {
+          "t_s": 3.8496607,
+          "observations": 37,
+          "travel_m": 6.060158016335392
+        },
+        {
+          "t_s": 52.7040952,
+          "observations": 49,
+          "travel_m": 146.27983701895258
+        }
+      ],
+      "estimated_skidpad_order": [],
+      "conflicting_request_frames": 0,
+      "rejected_stereo_pairs": 0,
+      "frames": 647,
+      "duration_s": 55.4272407,
+      "target_speed_m_s": 3.2,
+      "mean_camera_hz": 11.654918986432605,
+      "pose": {
+        "tracked_frames": 647,
+        "frames": 647,
+        "coverage": 1.0,
+        "gt_matched_frames": 647,
+        "position_rmse_m": 0.13331455581240984,
+        "lateral_rmse_m": 0.06588864456108512,
+        "heading_rmse_deg": 0.17304071381812283,
+        "last_tracked_position_error_m": 0.25331212506688555
+      },
+      "state_counts": {
+        "zed_visual_inertial": 647
+      },
+      "causal_loop_closures": [],
+      "imu": {
+        "samples": 17729,
+        "mean_unique_hz": 303.90204639114796,
+        "reader_error": null,
+        "gyro_z_bias_rad_s": 0.00011077330418629572,
+        "forward_bias_m_s2": 0.004457256756722927
+      },
+      "zed_gen3": {
+        "model": "ZED 2",
+        "width": 960,
+        "height": 540,
+        "calibration_matches_source": true,
+        "fx": 529.7999877929688,
+        "fy": 529.7999877929688,
+        "cx": 480.0,
+        "cy": 270.0,
+        "baseline_m": 0.12000000476837158,
+        "version": "5.6.1",
+        "mode": "GEN_3",
+        "area_memory": false,
+        "compute_preference": "AUTO",
+        "imu_fusion": true,
+        "control_fusion_states": {
+          "VISUAL INERTIAL": 647
+        },
+        "stereo_packets_sent": 670,
+        "native_imu_samples_sent": 17287,
+        "pose_ready_and_cones_ms_p95": 63.00000008195639
+      },
+      "cone_detector_backend": "onnxruntime-directml-fp32",
+      "cone_detector_device": 1
+    },
+    "v1.2": {
+      "event": "autocross",
+      "pass_tested_checks": true,
+      "end_reason": "mission_finished",
+      "simulated_as_finished": true,
+      "staging_offset_m": 6.000434416516199,
+      "staging_target_m": 6.0,
+      "expected_finish_count": 1,
+      "verified_finish_count": 1,
+      "start_s": 3.5738559958577776,
+      "crossings_s": [
+        50.58591148644917
+      ],
+      "traverse_order": [],
+      "timed_s": 47.01205549059139,
+      "finish_s": 50.58591148644917,
+      "stopped": true,
+      "stop_past_line_m": 5.025748621473192,
+      "stop_limit_m": 30.0,
+      "cone_hits": 0,
+      "outside_center_frames": 0,
+      "cross_track_p95_m": 0.5276610615535343,
+      "progress_m": 149.63374218670896,
+      "visual_laps": 1,
+      "visual_gates": [
+        {
+          "t_s": 3.91773,
+          "observations": 35,
+          "travel_m": 5.6213706355942135
+        },
+        {
+          "t_s": 50.9589707,
+          "observations": 41,
+          "travel_m": 135.02998255929415
+        }
+      ],
+      "estimated_skidpad_order": [],
+      "conflicting_request_frames": 0,
+      "rejected_stereo_pairs": 0,
+      "frames": 605,
+      "duration_s": 53.4313299,
+      "target_speed_m_s": 3.2,
+      "mean_camera_hz": 11.304229206542733,
+      "pose": {
+        "tracked_frames": 605,
+        "frames": 605,
+        "coverage": 1.0,
+        "gt_matched_frames": 605,
+        "position_rmse_m": 5.817733880362759,
+        "lateral_rmse_m": 3.4816136441638945,
+        "heading_rmse_deg": 9.681100460847038,
+        "last_tracked_position_error_m": 0.9869510923879858
+      },
+      "state_counts": {
+        "origin": 1,
+        "vision_imu": 594,
+        "imu_bridge": 10
+      },
+      "causal_loop_closures": [
+        {
+          "time_s": 49.0968385,
+          "matched_time_s": 0.0,
+          "inliers": 366
+        }
+      ],
+      "imu": {
+        "samples": 3539,
+        "mean_unique_hz": 64.47748381113533,
+        "reader_error": null,
+        "gyro_z_bias_rad_s": 0.00040218891808763146,
+        "forward_bias_m_s2": 0.008786763530224562,
+        "unavailable_intervals": 0
+      }
+    }
+  },
+  "tagged_default_runtime": {
+    "event": "autocross",
+    "pass_tested_checks": true,
+    "end_reason": "mission_finished",
+    "simulated_as_finished": true,
+    "staging_offset_m": 6.00041828385442,
+    "staging_target_m": 6.0,
+    "expected_finish_count": 1,
+    "verified_finish_count": 1,
+    "start_s": 4.040628736680673,
+    "crossings_s": [
+      51.00948820911536
+    ],
+    "traverse_order": [],
+    "timed_s": 46.96885947243469,
+    "finish_s": 51.00948820911536,
+    "stopped": true,
+    "stop_past_line_m": 5.8014319669196235,
+    "stop_limit_m": 30.0,
+    "cone_hits": 0,
+    "outside_center_frames": 0,
+    "cross_track_p95_m": 0.6437207070783495,
+    "progress_m": 150.4093859931684,
+    "visual_laps": 1,
+    "visual_gates": [
+      {
+        "t_s": 4.4237641,
+        "observations": 33,
+        "travel_m": 5.9573512117682625
+      },
+      {
+        "t_s": 51.393668,
+        "observations": 25,
+        "travel_m": 132.56050939512247
+      }
+    ],
+    "estimated_skidpad_order": [],
+    "conflicting_request_frames": 0,
+    "rejected_stereo_pairs": 0,
+    "frames": 443,
+    "duration_s": 54.1245138,
+    "target_speed_m_s": 3.2,
+    "mean_camera_hz": 8.166355112828745,
+    "pose": {
+      "tracked_frames": 443,
+      "frames": 443,
+      "coverage": 1.0,
+      "gt_matched_frames": 443,
+      "position_rmse_m": 5.419045602704083,
+      "lateral_rmse_m": 3.6762767489800474,
+      "heading_rmse_deg": 7.7152202352861785,
+      "last_tracked_position_error_m": 1.3022597453866298
+    },
+    "state_counts": {
+      "origin": 1,
+      "vision_imu": 430,
+      "imu_bridge": 12
+    },
+    "causal_loop_closures": [
+      {
+        "time_s": 49.3175883,
+        "matched_time_s": 0.0,
+        "inliers": 136
+      }
+    ],
+    "imu": {
+      "samples": 3587,
+      "mean_unique_hz": 64.5240536396411,
+      "reader_error": null,
+      "gyro_z_bias_rad_s": -0.0002894560238928534,
+      "forward_bias_m_s2": -0.01351122185587883,
+      "unavailable_intervals": 0
+    }
+  },
+  "records": {
+    "Gen3 VIO": "runs/zed_sdk_trial/autocross_online_gen3_30716/sequence",
+    "v1.2": "runs/zed_sdk_trial/autocross_online_v12_matched_rerun/sequence"
+  }
+}

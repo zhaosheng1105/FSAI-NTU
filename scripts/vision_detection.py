@@ -1,8 +1,10 @@
 """Cone detector adapter and one-to-one IoU scoring at a fixed confidence."""
 
+from ast import literal_eval
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
+import sys
 from time import perf_counter
 
 import cv2
@@ -88,6 +90,74 @@ class Detector:
             if label is not None:
                 output.append(Box(label, (float(x0), float(y0), float(x1), float(y1)), float(score)))
         return output, ms
+
+
+class OnnxConeDetector:
+    """Run an Ultralytics YOLOv8 FP32 export without loading PyTorch in the controller."""
+
+    def __init__(self, weights, conf, size, provider='cpu', device_id=0):
+        import onnxruntime as ort
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = 4
+        provider_names = {'cpu': 'CPUExecutionProvider', 'cuda': 'CUDAExecutionProvider',
+                          'directml': 'DmlExecutionProvider'}
+        selected = provider_names[provider]
+        if selected not in ort.get_available_providers():
+            raise RuntimeError(f'The requested ONNX Runtime provider {selected} is unavailable.')
+        providers = ['CPUExecutionProvider']
+        if provider == 'cuda':
+            dll_path = Path(sys.prefix) / 'Lib/site-packages/torch/lib'
+            ort.preload_dlls(directory=str(dll_path))
+            providers.insert(0, (selected, {
+                'device_id': device_id,
+                'use_tf32': 0, 'cudnn_conv_algo_search': 'HEURISTIC', 'cudnn_conv_use_max_workspace': 0,
+                'arena_extend_strategy': 'kSameAsRequested', 'gpu_mem_limit': 768 * 1024**2,
+            }))
+        if provider == 'directml':
+            options.enable_mem_pattern = False
+            options.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
+            providers.insert(0, (selected, {'device_id': device_id}))
+        self.session = ort.InferenceSession(str(weights), sess_options=options, providers=providers)
+        if selected not in self.session.get_providers():
+            raise RuntimeError(f'ONNX Runtime could not initialize {selected}.')
+        model = self.session.get_modelmeta().custom_metadata_map
+        self.names = {i: cone_label(name) for i, name in literal_eval(model['names']).items()}
+        self.stride = int(model.get('stride', '32'))
+        shape = self.session.get_inputs()[0].shape
+        if all(isinstance(dim, int) for dim in shape[-2:]):
+            raise ValueError('Use a dynamic YOLOv8 export to preserve rectangular inference.')
+        self.input_name = self.session.get_inputs()[0].name
+        self.conf, self.size = conf, size
+
+    def __call__(self, image):
+        start = perf_counter()
+        height, width = image.shape[:2]
+        scale = self.size / max(height, width)
+        w, h = round(width * scale), round(height * scale)
+        gap_x, gap_y = (self.size - w) % self.stride, (self.size - h) % self.stride
+        left, top = gap_x // 2, gap_y // 2
+        rgb = cv2.cvtColor(cv2.resize(image, (w, h)), cv2.COLOR_BGR2RGB)
+        padded = cv2.copyMakeBorder(rgb, top, gap_y - top, left, gap_x - left,
+                                    cv2.BORDER_CONSTANT, value=(114, 114, 114))
+        frame = np.ascontiguousarray(padded.transpose(2, 0, 1)[None], dtype=np.float32) / 255.
+        predictions, = self.session.run(None, {self.input_name: frame})
+        rows = predictions[0].T
+        scores = rows[:, 4:].max(axis=1)
+        keep = scores > self.conf
+        scores = scores[keep]
+        boxes = rows[keep, :4].copy()
+        classes = rows[keep, 4:].argmax(axis=1)
+        boxes[:, :2] -= boxes[:, 2:4] / 2
+        selected = cv2.dnn.NMSBoxesBatched(boxes.tolist(), scores.tolist(), classes.tolist(), self.conf, 0.7)
+        detections = []
+        for index in np.asarray(selected).reshape(-1)[:300]:
+            label = self.names[int(classes[index])]
+            if label is not None:
+                x, y, bw, bh = boxes[index]
+                xyxy = np.clip((np.array([x, y, x + bw, y + bh]) - [left, top, left, top]) / scale,
+                               0, [width, height, width, height])
+                detections.append(Box(label, tuple(xyxy), float(scores[index])))
+        return detections, (perf_counter() - start) * 1000
 
 
 def iou(a, b):

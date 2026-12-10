@@ -114,8 +114,8 @@ def draw_trajectories(path, poses):
     scale = min(640 / max(1, upper[0] - lower[0]), 410 / max(1, upper[1] - lower[1]))
     canvas = np.full((520, 740, 3), 250, np.uint8)
     for i, (label, values) in enumerate(series):
-        color = colors[label]
-        cv2.putText(canvas, names[label], (48 + 165 * i, 38),
+        color = colors.get(label, (38, 123, 203))
+        cv2.putText(canvas, names.get(label, label), (48 + 165 * i, 38),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.54, color, 1, cv2.LINE_AA)
         previous = None
         for point in values:

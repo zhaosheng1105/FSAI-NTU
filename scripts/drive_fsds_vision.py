@@ -19,7 +19,7 @@ from ddt_mission import Demonstration, Mission
 from lidar_landmark_odometry import LidarLandmarkOdometry, RawLidar
 from skidpad_visual_odometry import SkidpadVisualOdometry
 from record_fsds_rgb import FSDS, VEHICLE, centerline, project_labels, referee_cones, vehicle_pose_from_image
-from vision_detection import Box, Detector, draw_boxes
+from vision_detection import Box, Detector, OnnxConeDetector, draw_boxes
 from vision_geometry import Camera, Stereo, VisualOdometry, cone_position, ground_height_from_pair, pose_xy, transform_xy
 from vision_imu import InertialConeOdometry, RawImu
 from vision_lidar import ConeRangeScore, LidarFusion
@@ -150,9 +150,11 @@ def boundary_at(points, lookahead):
 
 
 class VisionDriver:
-    def __init__(self, camera, weights, speed, steering_sign, disparity_width, detector_size=640):
+    def __init__(self, camera, weights, speed, steering_sign, disparity_width, detector_size=640,
+                 onnx_provider=None, onnx_device=0):
         self.camera = camera
-        self.detector = Detector(weights, 0.25, detector_size, None, False)
+        self.detector = (OnnxConeDetector(weights, 0.25, detector_size, onnx_provider, onnx_device) if onnx_provider
+                         else Detector(weights, 0.25, detector_size, None, False))
         self.disparity_width = min(camera.width, disparity_width)
         self.scale = self.disparity_width / camera.width
         # The active range starts at 1.3 m, which requires fewer than 48 px
@@ -162,6 +164,7 @@ class VisionDriver:
         self.vo = VisualOdometry(camera)
         self.fusion = ConeOdometry()
         self.inertial = None
+        self.zed = None
         self.lidar = None
         self.lidar_odometry = None
         self.skidpad_odometry = None
@@ -189,6 +192,8 @@ class VisionDriver:
                 and 2 < box.position[0] < 14 and abs(box.position[1]) < 9]
 
     def update(self, left, right, t, stamp, scan=None):
+        if self.zed is not None:
+            self.zed.submit(left, right, stamp)
         backlog = []
         if self.lidar_stream is not None:
             backlog = self.lidar_stream.take_until(stamp)
@@ -210,8 +215,8 @@ class VisionDriver:
         boxes = stereo_boxes
         if self.lidar is not None:
             boxes = self.lidar.fuse(stereo_boxes, scan, stamp, self.speed, self.inertial)
-        cones = self.odometry_cones(boxes)
-        raw, _, _ = self.vo.step(gray, disparity, t)
+        cones = self.odometry_cones(boxes) if self.zed is None else []
+        raw = self.vo.step(gray, disparity, t)[0] if self.zed is None else None
         if self.stereo_shadow is not None:
             shadow_pose, shadow_state, _ = self.stereo_shadow.step(raw, self.odometry_cones(stereo_boxes), stamp)
             if shadow_pose is not None:
@@ -220,7 +225,10 @@ class VisionDriver:
                     shadow_pose = shadow_correction @ shadow_pose
                     self.stereo_shadow.pose = shadow_pose
             self.stereo_estimate = shadow_state, shadow_pose
-        if self.inertial is None:
+        if self.zed is not None:
+            pose, state, motion = self.zed.pose_for_frame(stamp)
+            self.speed = self.zed.speed
+        elif self.inertial is None:
             pose, state, motion = self.fusion.step(raw, cones)
             if self.previous_t is not None and motion is not None and state != 'predicted':
                 dt = max(0.015, t - self.previous_t)
@@ -260,6 +268,8 @@ class VisionDriver:
                 and box.position is not None and box.score >= 0.36 and 1.5 <= box.position[0] <= 14]
         if pose is None:
             self.history.clear()
+            if self.zed is not None:
+                return (0, 0, 1), None, state, None, boxes
             if self.mission is not None:
                 gate_pose = None
                 if (self.inertial is not None and motion is not None and isinstance(self.mission, Mission)
@@ -275,7 +285,8 @@ class VisionDriver:
                             return self.control(target, 1.35), None, state, target, boxes
             return (0, 0, 1), None, state, None, boxes
         correction = (self.loop.step(gray, disparity, t, pose)
-                      if self.lidar_odometry is None and self.skidpad_odometry is None and state != 'predicted'
+                      if self.zed is None and self.lidar_odometry is None and self.skidpad_odometry is None
+                      and state != 'predicted'
                       else None)
         if correction is not None:
             pose = correction @ pose
@@ -383,22 +394,27 @@ def run(args):
     # Load and warm YOLO before opening the actuators.
     client = FSDS(args.port)
     imu = None
+    zed = None
     lidar_stream = None
     try:
         truth_cones, world_origin = referee_cones(client.call('getRefereeState'))
         images = tuple(map(decode, client.read_cameras()))
         camera = replace(physical, mount_height=ground_height_from_pair(physical, *images))
+        provider = args.onnx_provider
+        if provider is None and args.zed_optics is not None and args.weights.suffix.lower() == '.onnx':
+            provider = 'cpu'
         driver = VisionDriver(camera, args.weights, args.speed, args.steering_sign,
-                              args.disparity_width, args.detector_size)
+                              args.disparity_width, args.detector_size, provider, args.onnx_device)
         driver.detector(images[0])
         inputs = CameraInput(client)
         if args.imu:
-            imu = RawImu(args.port)
+            imu = RawImu(args.port, args.imu_hz)
             imu.start()
             sleep(1.35)
             yaw_bias, acceleration_bias = imu.calibrate()
-            driver.inertial = InertialConeOdometry(imu, yaw_bias, acceleration_bias)
-            print(f'Stationary IMU biases: yaw {yaw_bias:+.5f} rad/s, forward {acceleration_bias:+.4f} m/s².',
+            if args.zed_optics is None:
+                driver.inertial = InertialConeOdometry(imu, yaw_bias, acceleration_bias)
+            print(f'Stationary IMU biases: yaw {yaw_bias:+.5f} rad/s, forward {acceleration_bias:+.4f} m/s^2.',
                   flush=True)
         if args.lidar:
             driver.lidar = LidarFusion(camera, camera.mount_height - physical.mount_height)
@@ -429,6 +445,12 @@ def run(args):
             evaluator = TrackScore(centerline() - world_origin)
         client.call('enableApiControl', True, VEHICLE)
         try:
+            if args.zed_optics is not None:
+                from live_zed_fsds import LiveZedOdometry
+                client.controls(0, 0, 1)
+                zed = LiveZedOdometry(args.zed_vendor, args.zed_optics, args.zed_port, physical, imu, args.out)
+                zed.warm_up(inputs)
+                driver.zed = zed
             result = capture(args, client, inputs, physical, driver, evaluator, truth_cones, world_origin)
         finally:
             client.controls(0, 0, 1)
@@ -436,15 +458,24 @@ def run(args):
         if imu is not None:
             imu.close()
             result['imu'] = imu.export(args.out / 'imu.csv')
-            result['imu'].update(gyro_z_bias_rad_s=yaw_bias, forward_bias_m_s2=acceleration_bias,
-                                 unavailable_intervals=driver.inertial.unavailable_intervals)
-            with (args.out / 'imu_yaw.csv').open('w', newline='', encoding='utf-8') as stream:
-                writer = csv.writer(stream)
-                writer.writerow(('stamp_ns', 'imu_integrated_yaw_rad', 'visual_delta_yaw_rad'))
-                writer.writerows(driver.inertial.yaw_samples)
+            result['imu'].update(gyro_z_bias_rad_s=yaw_bias, forward_bias_m_s2=acceleration_bias)
+            if driver.inertial is not None:
+                result['imu']['unavailable_intervals'] = driver.inertial.unavailable_intervals
+                with (args.out / 'imu_yaw.csv').open('w', newline='', encoding='utf-8') as stream:
+                    writer = csv.writer(stream)
+                    writer.writerow(('stamp_ns', 'imu_integrated_yaw_rad', 'visual_delta_yaw_rad'))
+                    writer.writerows(driver.inertial.yaw_samples)
+        if zed is not None:
+            result['zed_gen3'] = zed.summary()
+        if provider:
+            result['cone_detector_backend'] = f'onnxruntime-{provider}-fp32'
+            if provider != 'cpu':
+                result['cone_detector_device'] = args.onnx_device
         (args.out / 'summary.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
         print(json.dumps(result, indent=2), flush=True)
     finally:
+        if zed is not None:
+            zed.close()
         if lidar_stream is not None:
             lidar_stream.close()
         if imu is not None:
@@ -553,6 +584,8 @@ def capture(args, client, inputs, physical, driver, evaluator, truth_cones, worl
                 left = left.copy()
                 draw_boxes(left, boxes)
                 label = 'Stereo + IMU' if args.imu else ('Stereo' if args.lidar else 'Camera-only')
+                if driver.zed is not None:
+                    label = 'ZED SDK Gen3'
                 if args.lidar:
                     label += ' + LiDAR'
                 text = f'{label}  {state}  {driver.speed:.1f} m/s  {evaluator.progress:.0f} m'
@@ -569,7 +602,7 @@ def capture(args, client, inputs, physical, driver, evaluator, truth_cones, worl
     finally:
         writer.release()
     referee = client.call('getRefereeState')
-    name = 'stereo + imu' if args.imu else 'stereo + loop'
+    name = 'ZED SDK Gen3' if driver.zed else ('stereo + imu' if args.imu else 'stereo + loop')
     lidar_metrics = {}
     if range_score is not None:
         name += ' + lidar'
@@ -637,6 +670,9 @@ if __name__ == '__main__':
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--weights', type=Path, default=ROOT / 'runs/external_weights/zawar_fsoco_yolov8m.pt')
+    parser.add_argument('--onnx-provider', choices=('cpu', 'cuda', 'directml'),
+                        help='Use the direct ONNX Runtime detector with this provider.')
+    parser.add_argument('--onnx-device', type=int, default=0)
     parser.add_argument('--port', type=int, default=41451)
     parser.add_argument('--frames', type=int, default=1800)
     parser.add_argument('--fps', type=float, default=12.0)
@@ -647,12 +683,26 @@ if __name__ == '__main__':
     parser.add_argument('--disparity-width', type=int, default=640)
     parser.add_argument('--detector-size', type=int, default=640)
     parser.add_argument('--imu', action='store_true')
+    parser.add_argument('--imu-hz', type=int, metavar='20..1000', default=100,
+                        help='Target poll rate for the FSDS raw IMU.')
+    parser.add_argument('--zed-vendor', type=Path)
+    parser.add_argument('--zed-optics', type=Path, help='Use stock ZED SDK Gen3 for live Autocross localization.')
+    parser.add_argument('--zed-port', type=int, default=30600)
     parser.add_argument('--lidar', action='store_true')
     parser.add_argument('--lidar-odometry', action='store_true')
     parser.add_argument('--verify-skidpad', action='store_true')
     parser.add_argument('--skidpad-visual-map', action='store_true')
     parser.add_argument('--mission', choices=EVENTS)
     options = parser.parse_args()
+    if options.onnx_provider and options.weights.suffix.lower() != '.onnx':
+        parser.error('--onnx-provider requires ONNX detector weights.')
+    if not 20 <= options.imu_hz <= 1000:
+        parser.error('--imu-hz must be between 20 and 1000.')
+    if options.zed_optics is not None and (options.zed_vendor is None or options.mission != 'autocross'
+                                         or not options.imu or options.lidar):
+        parser.error('--zed-optics requires --zed-vendor, --mission autocross and --imu without --lidar.')
+    if not 1024 <= options.zed_port <= 65532 or options.zed_port % 2:
+        parser.error('--zed-port must be an even, non-privileged port.')
     if options.lidar_odometry and not (options.lidar and options.imu):
         parser.error('--lidar-odometry requires --lidar and --imu')
     if options.verify_skidpad and options.mission != 'skidpad':

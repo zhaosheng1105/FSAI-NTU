@@ -5,7 +5,7 @@ import csv
 from math import cos, sin
 from socket import SHUT_RDWR
 from threading import Event, Lock, Thread
-from time import perf_counter
+from time import perf_counter, sleep
 
 import numpy as np
 
@@ -24,12 +24,15 @@ class ImuSample:
 class RawImu:
     """Use a separate RPC socket so camera processing does not stop IMU sampling."""
 
-    def __init__(self, port):
+    def __init__(self, port, rate_hz=100):
         self.client = FSDS(port)
         self.stopped = Event()
         self.lock = Lock()
         self.samples = []
         self.failure = None
+        self.period = 1 / rate_hz
+        # Python's Windows sleep can pace short intervals more precisely than Event.wait().
+        self.wait = sleep if rate_hz > 100 else self.stopped.wait
         self.thread = Thread(target=self._poll, name='fsds-raw-imu', daemon=True)
 
     @staticmethod
@@ -49,7 +52,7 @@ class RawImu:
                 with self.lock:
                     if not self.samples or sample.stamp > self.samples[-1].stamp:
                         self.samples.append(sample)
-                self.stopped.wait(max(0, 0.01 - (perf_counter() - start)))
+                self.wait(max(0, self.period - (perf_counter() - start)))
         except (ConnectionError, OSError, RuntimeError, KeyError, TypeError) as error:
             if not self.stopped.is_set():
                 self.failure = error

@@ -9,10 +9,18 @@ param(
     [int]$CaptureHeight = 540,
     [int]$DisparityWidth = 640,
     [int]$DetectorSize = 640,
+    [string]$Weights,
+    [ValidateSet('cpu','cuda','directml')][string]$OnnxProvider,
+    [int]$OnnxDevice = 0,
     [switch]$ShowWindow,
     [switch]$KeepOpen,
     [switch]$VisionControl,
     [switch]$Imu,
+    [ValidateRange(20,1000)][int]$ImuHz = 100,
+    [string]$DriverScript,
+    [string]$ZedVendor,
+    [string]$ZedOptics,
+    [int]$ZedPort = 30600,
     [switch]$Lidar,
     [switch]$LidarOdometry,
     [switch]$VerifySkidpad,
@@ -46,6 +54,15 @@ try {
     }
     if ($Mission) { $prepare += @('--mission', $Mission) }
     if ($KeepOpen -and -not $ShowWindow) { throw 'Use -ShowWindow with -KeepOpen.' }
+    $portFree = $false
+    for ($attempt = 0; $attempt -lt 16; $attempt++) {
+        $probe = [System.Net.Sockets.TcpClient]::new()
+        try { $probe.Connect('127.0.0.1', $Port) }
+        catch { $portFree = $true; break }
+        finally { $probe.Dispose() }
+        Start-Sleep -Milliseconds 500
+    }
+    if (-not $portFree) { throw "FSDS RPC port $Port is already occupied." }
     & $python scripts/record_fsds_rgb.py @prepare
     if ($LASTEXITCODE -ne 0) { throw 'FSDS configuration generation failed.' }
     $map = Join-Path $config 'track.csv'
@@ -80,13 +97,27 @@ try {
                      '--frames', $Frames, '--fps', $FPS, '--speed', $Speed)
         if ($VisionControl) {
             $capture += @('--disparity-width', $DisparityWidth, '--detector-size', $DetectorSize)
-            if ($Imu) { $capture += '--imu' }
+            $driver = 'scripts/drive_fsds_vision.py'
+            if ($DriverScript) {
+                $driver = (Resolve-Path -LiteralPath $DriverScript).Path
+                if (-not $Weights) { $Weights = 'runs/external_weights/zawar_fsoco_yolov8m.pt' }
+            }
+            if ($Weights) { $capture += @('--weights', (Resolve-Path -LiteralPath $Weights).Path) }
+            if ($OnnxProvider) { $capture += @('--onnx-provider', $OnnxProvider, '--onnx-device', $OnnxDevice) }
+            if ($Imu) {
+                $capture += '--imu'
+                if ($ImuHz -ne 100) { $capture += @('--imu-hz', $ImuHz) }
+            }
+            if ($ZedOptics) {
+                $capture += @('--zed-optics', (Resolve-Path -LiteralPath $ZedOptics).Path,
+                              '--zed-vendor', (Resolve-Path -LiteralPath $ZedVendor).Path, '--zed-port', $ZedPort)
+            }
             if ($Lidar) { $capture += '--lidar' }
             if ($LidarOdometry) { $capture += '--lidar-odometry' }
             if ($VerifySkidpad) { $capture += '--verify-skidpad' }
             if ($SkidpadVisualMap) { $capture += '--skidpad-visual-map' }
             if ($Mission) { $capture += @('--mission', $Mission) }
-            & $python scripts/drive_fsds_vision.py @capture --duration $Duration --laps $Laps
+            & $python $driver @capture --duration $Duration --laps $Laps
         }
         else {
             & $python scripts/record_fsds_rgb.py record @capture --drive
