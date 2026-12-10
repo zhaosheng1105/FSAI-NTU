@@ -8,9 +8,9 @@
   },
   "missions": {
     "acceleration": {"Speed": 3.0, "Frames": 1200, "Duration": 95},
-    "skidpad": {"Speed": 1.85, "Frames": 2850, "Duration": 245, "DisparityWidth": 512, "SkidpadVisualMap": true},
+    "skidpad": {"Speed": 1.65, "Frames": 3900, "Duration": 285, "FPS": 14, "CaptureWidth": 640, "CaptureHeight": 360, "DisparityWidth": 384, "DetectorSize": 512},
     "autocross": {"Speed": 3.2, "Frames": 1100, "Duration": 95},
-    "trackdrive": {"Speed": 3.2, "Frames": 5600, "Duration": 530},
+    "trackdrive": {"Speed": 2.8, "Frames": 6200, "Duration": 560},
     "demonstration": {"Speed": 2.6, "Frames": 1000, "Duration": 80}
   }
 }

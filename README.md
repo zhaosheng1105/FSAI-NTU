@@ -1,24 +1,46 @@
-# ZED SDK Gen3 · FSDS Autocross
+# FS-AI DDT · ZED SDK Gen3
 
 [简体中文](README.zh-CN.md)
 
-This branch runs the official ZED SDK 5.6.1 Gen3 stereo-inertial tracker in the FSDS 2.2.0 Autocross control loop on Windows. It uses a virtual ZED 2 profile with 960 × 540 stereo and a 120 mm baseline. Two camera streams and the raw IMU are the only controller inputs. The independent FSDS evaluator uses simulator truth for scoring and out-of-bounds termination.
+Windows closed-loop FSDS validation with native ZED SDK Gen3 stereo–IMU localization and YOLOv8m cone detection. The same pipeline runs every supported mission. It starts each run with fresh state.
 
-## Results
+## Simulation results and recordings
 
-| Configuration | Timed lap (s) | XY RMSE (m) | Heading RMSE (°) | Cross-track P95 (m) | Control rate (Hz) |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Gen3 native stereo + IMU | 48.99 | 0.13 | 0.17 | 0.34 | 11.65 |
-| `zed2i-ddt-v1.2`, matched DirectML detector | 47.01 | 5.82 | 9.68 | 0.53 | 11.30 |
-| `zed2i-ddt-v1.2`, default PyTorch detector | 46.97 | 5.42 | 7.72 | 0.64 | 8.17 |
+| Mission | FSDS outcome | Timed result (s) | Position RMSE (m) | VISUAL INERTIAL | Record |
+| --- | --- | ---: | ---: | ---: | --- |
+| Acceleration | 75 m finished | 25.34 | 0.13 | 339/339 | [JSON](results/gen3-ddt/acceleration/sequence/summary.json) · [Video](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/acceleration.mp4) |
+| Skidpad | R, R, L, L | 39.58 | 0.50 | 2227/2227 | [JSON](results/gen3-ddt/skidpad/sequence/summary.json) · [Video](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/skidpad.mp4) |
+| Autocross | 1 lap finished | 48.32 | 0.12 | 648/648 | [JSON](results/gen3-ddt/autocross/sequence/summary.json) · [Video](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/autocross.mp4) |
+| Trackdrive | 10 laps finished | 416.04 | 0.78 | 5027/5028 | [JSON](results/gen3-ddt/trackdrive/sequence/summary.json) · [Video](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/trackdrive.mp4) |
+| Autonomous Demonstration | Motion sequence passed | — | 0.11 | 215/215 | [JSON](results/gen3-ddt/demonstration/sequence/summary.json) · [Video](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/demonstration.mp4) |
 
-Each configuration completed one lap with zero cone hits and zero frames with the vehicle center beyond the course. All 647 Gen3 control frames used `VISUAL INERTIAL` poses. The matched comparison used the same course, FP32 YOLO weights, DirectML backend and control settings. The observed IMU rates were about 304 Hz for Gen3 and 64 Hz for v1.2. XY RMSE compares each estimate with FSDS truth in the run's start frame. Cross-track P95 describes the actual driven path relative to the course centerline. The measurements cover this simulated Autocross course.
+[Per-frame evidence and trajectories](results/gen3-ddt/README.md)
 
-[Trajectory and error plot](results/autocross-gen3/comparison.png) · [Comparison data and per-run logs](results/autocross-gen3/README.md)
+[Five consecutive Autocross runs with frame timing and host load](results/gen3-ddt/autocross-repeat.md)
+
+### Acceleration
+
+[![Acceleration](results/gen3-ddt/acceleration/preview.jpg)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/acceleration.mp4)
+
+### Skidpad
+
+[![Skidpad](results/gen3-ddt/skidpad/preview.jpg)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/skidpad.mp4)
+
+### Autocross
+
+[![Autocross](results/gen3-ddt/autocross/preview.jpg)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/autocross.mp4)
+
+### Trackdrive
+
+[![Trackdrive](results/gen3-ddt/trackdrive/preview.jpg)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/trackdrive.mp4)
+
+### Autonomous Demonstration
+
+[![Autonomous Demonstration](results/gen3-ddt/demonstration/preview.jpg)](https://github.com/zhaosheng1105/FSAI-NTU/releases/download/zed2i-gen3-ddt-validation/demonstration.mp4)
 
 ## Install on Windows
 
-Use 64-bit Windows 10/11, PowerShell 7, Git, 64-bit Python 3.12 and a Vulkan-, CUDA- and DirectML-capable NVIDIA GPU. The reference machine used an RTX 4060 Laptop GPU. The base setup downloads and verifies the FSDS package and the YOLOv8m checkpoint. [Asset versions and checksums](configs/assets.json)
+Use 64-bit Windows, PowerShell 7, Python 3.12 and a CUDA-capable NVIDIA GPU with Vulkan and DirectML support. Install Stereolabs **ZED SDK 5.6.1 for CUDA 12 / TensorRT 10** and its CUDA prerequisites. If the SDK is in a custom location, set `$env:ZED_SDK_ROOT_DIR` to its installation directory. [SDK download](https://www.stereolabs.com/developers/release) · [Windows installation](https://docs.stereolabs.com/docs/development/zed-sdk/windows/)
 
 ```powershell
 git clone --depth 1 --branch zed2i-gen3-autocross https://github.com/zhaosheng1105/FSAI-NTU.git
@@ -26,43 +48,21 @@ cd FSAI-NTU
 pwsh -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
 ```
 
-Install the Windows **ZED SDK 5.6.1, CUDA 12 / TensorRT 10**. The default SDK directory is `C:\Program Files (x86)\ZED SDK`. If it is installed elsewhere, set `$env:ZED_SDK_ROOT_DIR` to that directory before running. Install its Python 3.12 wheel and the detector dependencies in the checkout. [ZED SDK download](https://www.stereolabs.com/developers/release) · [ZED Python API](https://docs.stereolabs.com/docs/development/api-languages/python)
-
-```powershell
-$python = '.\.venv\Scripts\python.exe'
-& $python -m pip install --no-deps onnx==1.17.0 https://download.stereolabs.com/py/pyzed-5.6-cp312-cp312-win_amd64.whl
-& $python -m pip install --no-deps --target runs/ort_dml onnxruntime-directml==1.23.0
-& $python -c "from ultralytics import YOLO; YOLO('runs/external_weights/zawar_fsoco_yolov8m.pt').export(format='onnx', imgsz=640, opset=17, dynamic=True, simplify=False, half=False, device='cpu')"
-```
-
-Download the Stereolabs Windows simulator **sender** DLL. It is separate from the SDK receiver DLL installed above. This branch uses the native IMU ABI from the Stereolabs simulation extension. [Stereolabs simulator extension](https://github.com/stereolabs/zed-isaac-sim)
-
-```powershell
-$sender = 'runs/zed_vendor/sender'
-$archive = 'runs/zed_vendor/sender.tar.gz'
-New-Item -ItemType Directory -Path $sender -Force | Out-Null
-Invoke-WebRequest 'https://stereolabs.sfo2.cdn.digitaloceanspaces.com/utils/zed_isaac_sim/sl_zed/5.6.0/sl_zed64_windows_x86_64_5.6.0.tar.gz' -OutFile $archive
-if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne '0171F7291EDA486BFB06C2B4D2003A220AF6B7AD560AE9A60F7476951D3E8E97') {
-    throw 'Unexpected ZED simulator sender checksum'
-}
-tar -xzf $archive -C $sender sl_zed64.dll
-```
+Setup verifies FSDS 2.2.0 and the cone checkpoint, exports YOLOv8m to FP32 ONNX, and installs the pinned DirectML runtime, SDK Python bindings and simulator sender. [Asset versions and checksums](configs/assets.json) · [Stereolabs simulator extension](https://github.com/stereolabs/zed-isaac-sim)
 
 ## Run
 
 ```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File .\run_gen3_autocross.ps1 -OnnxDevice 0
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\run_ddt.ps1 -Mission autocross -OnnxDevice 0
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\run_ddt.ps1 -Mission all -OnnxDevice 0
 ```
 
-`-OnnxDevice` is the DirectML adapter index. Use the index of the discrete GPU. It was `1` on the reference laptop with Intel integrated graphics. FSDS renders offscreen and closes when the run ends. Add `-ShowWindow` for a 1280 × 720 window. Outputs go under `runs/reproduction`. The launcher checks that the run passes the FSDS acceptance checks and uses `VISUAL INERTIAL` poses in the driving loop.
+The supported entries are `acceleration`, `skidpad`, `autocross`, `trackdrive`, `demonstration`, and `all`. Set `-OnnxDevice` to the DirectML index of the discrete GPU. It was `1` on the reference laptop. FSDS renders offscreen and closes after each run. Use `-ShowWindow` for a 1280 × 720 window and `-RunDir` to set an output directory. The launcher verifies the independent outcome, onboard finish count, and active Gen3 visual-inertial tracking.
 
-To repeat the matched v1.2 comparison after the first run finishes, clone the tag to a sibling folder and use the same DirectML device index you used for Gen3.
+If the SDK reports memory limitations when creating keyframes, check available **Committed** memory in Windows Task Manager. The runner requires a time-matched, usable pose before it moves the car. It applies the Above Normal priority class and opts out of Windows CPU power throttling for the FSDS, controller and SDK processes. An unavailable pose commands braking. An inertial-only interval of 350 ms ends the simulation run with full brake.
 
-```powershell
-git clone --depth 1 --branch zed2i-ddt-v1.2 https://github.com/zhaosheng1105/FSAI-NTU.git ../FSAI-NTU-v1.2
-pwsh -NoProfile -ExecutionPolicy Bypass -File .\run_gen3_autocross.ps1 -OnnxDevice 0 -BaselineCheckout ../FSAI-NTU-v1.2
-```
+## Pipeline
 
-The live bridge reprojects FSDS imagery to the stock calibration, submits separately timestamped six-axis IMU data, and receives the frame-matched Gen3 pose over same-machine IPC. It converts camera pose to vehicle pose for the cone-based controller and brakes if tracking becomes unavailable. Area Memory is disabled in the reference run. [Live bridge](scripts/live_zed_fsds.py) · [Virtual camera calibration](configs/zed-sdk-5.6.1-fsds-optics.json)
+The SDK uses native Gen3 visual–inertial odometry and the stock 960 × 540 virtual camera calibration, with Area Memory disabled. The bridge reprojects the two FSDS images to that profile, sends them with independent six-axis IMU samples over local IPC, and converts each timestamp-matched SDK pose to the vehicle frame. YOLOv8m and stereo disparity provide local cone positions for steering and timing gates. Skidpad captures at 640 × 360 and follows a path built from the published circle dimensions and the current run's gate observations. [Mission presets](configs/missions.json)
 
-If the SDK reports `Could not create a new keyframe due to memory limitations`, check Windows **Committed** memory in Task Manager and close other memory-heavy applications before rerunning. The DirectML runtime avoids loading PyTorch into the controller for the matched runs.
+FSDS truth is reserved for independent scoring and the simulator's out-of-bounds stop. The code exercises the four scored dynamic missions and the simulated Autonomous Demonstration. Physical Static Inspection A/B, RES, AMI, CAN/VCU and the physical EBS remain vehicle integration work. [2027 rule mapping](docs/2027-ddt-rules-audit.md) · [Official FS-AI rules](https://imeche-formula-student-2027.eventsairsite.com/rules)

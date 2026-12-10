@@ -1,0 +1,145 @@
+{
+  "event": "trackdrive",
+  "pass_tested_checks": true,
+  "end_reason": "mission_finished",
+  "simulated_as_finished": true,
+  "staging_offset_m": 6.000438720754751,
+  "staging_target_m": 6.0,
+  "expected_finish_count": 10,
+  "verified_finish_count": 10,
+  "start_s": 3.6599111554344597,
+  "crossings_s": [
+    45.47504992937154,
+    87.08325935292466,
+    128.6443788344109,
+    170.03402340299462,
+    211.71024946890768,
+    253.37706326728596,
+    295.06877905668784,
+    336.66564291906917,
+    378.24093883714056,
+    419.7026182119075
+  ],
+  "traverse_order": [],
+  "timed_s": 416.04270705647303,
+  "finish_s": 419.7026182119075,
+  "stopped": true,
+  "stop_past_line_m": 3.830050610027935,
+  "stop_limit_m": 30.0,
+  "cone_hits": 0,
+  "outside_center_frames": 0,
+  "cross_track_p95_m": 0.5661644855638975,
+  "progress_m": 1058.6817689866893,
+  "visual_laps": 10,
+  "visual_gates": [
+    {
+      "t_s": 3.9215711,
+      "observations": 37,
+      "travel_m": 5.831564394520015
+    },
+    {
+      "t_s": 45.7456581,
+      "observations": 57,
+      "travel_m": 113.21242401614023
+    },
+    {
+      "t_s": 87.2796645,
+      "observations": 55,
+      "travel_m": 220.2899696980822
+    },
+    {
+      "t_s": 128.870729,
+      "observations": 56,
+      "travel_m": 327.6733548835777
+    },
+    {
+      "t_s": 170.2886912,
+      "observations": 57,
+      "travel_m": 435.06550584256144
+    },
+    {
+      "t_s": 211.9564689,
+      "observations": 56,
+      "travel_m": 542.2880575185486
+    },
+    {
+      "t_s": 253.6016163,
+      "observations": 57,
+      "travel_m": 649.53549841868
+    },
+    {
+      "t_s": 295.2592157,
+      "observations": 54,
+      "travel_m": 756.756656833675
+    },
+    {
+      "t_s": 336.9331959,
+      "observations": 56,
+      "travel_m": 864.2340116582817
+    },
+    {
+      "t_s": 378.4935628,
+      "observations": 57,
+      "travel_m": 971.4616882619069
+    },
+    {
+      "t_s": 419.8992778,
+      "observations": 56,
+      "travel_m": 1078.5944713185725
+    }
+  ],
+  "estimated_skidpad_order": [],
+  "conflicting_request_frames": 0,
+  "rejected_stereo_pairs": 0,
+  "frames": 5028,
+  "duration_s": 422.6667165,
+  "target_speed_m_s": 2.8,
+  "mean_camera_hz": 11.893531720754737,
+  "pose": {
+    "tracked_frames": 5028,
+    "frames": 5028,
+    "coverage": 1.0,
+    "gt_matched_frames": 5028,
+    "position_rmse_m": 0.7767621947708073,
+    "lateral_rmse_m": 0.5390716931874875,
+    "heading_rmse_deg": 0.3859522378489057,
+    "last_tracked_position_error_m": 0.9799247768956316
+  },
+  "state_counts": {
+    "zed_startup_hold": 1,
+    "zed_visual_inertial": 5027
+  },
+  "causal_loop_closures": [],
+  "imu": {
+    "samples": 131719,
+    "mean_unique_hz": 309.3605286529934,
+    "reader_error": null,
+    "gyro_z_bias_rad_s": -2.25248832066427e-05,
+    "forward_bias_m_s2": -0.003502632724121213
+  },
+  "zed_gen3": {
+    "model": "ZED 2",
+    "width": 960,
+    "height": 540,
+    "calibration_matches_source": true,
+    "fx": 529.7999877929688,
+    "fy": 529.7999877929688,
+    "cx": 480.0,
+    "cy": 270.0,
+    "baseline_m": 0.12000000476837158,
+    "version": "5.6.1",
+    "mode": "GEN_3",
+    "area_memory": false,
+    "compute_preference": "AUTO",
+    "imu_fusion": true,
+    "control_fusion_states": {
+      "STARTUP_HOLD": 1,
+      "VISUAL INERTIAL": 5027
+    },
+    "stereo_packets_sent": 5054,
+    "native_imu_samples_sent": 131261,
+    "pose_ready_and_cones_ms_p95": 61.99999991804361
+  },
+  "cone_detector_backend": "onnxruntime-directml-fp32",
+  "cone_detector_device": 1
+}

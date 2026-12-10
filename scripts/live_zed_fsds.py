@@ -14,11 +14,13 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 from vision_geometry import transform_xy
+from windows_scheduling import prefer_responsive_scheduling
 from zed_fsds_stream import OPTICAL_FROM_BODY, Sender, sdk_reprojection
 from zed_fsds_sdk import check_calibration, load_sdk
 
 
 EVENT_PREFIX = 'FSDS_ZED '
+MAX_INERTIAL_ONLY_NS = 350_000_000
 
 
 def report(message):
@@ -26,6 +28,7 @@ def report(message):
 
 
 def receive(vendor, optics, port):
+    prefer_responsive_scheduling()
     sl, handles = load_sdk(vendor)
     camera = sl.Camera()
     init = sl.InitParameters()
@@ -111,6 +114,7 @@ class LiveZedOdometry:
         self.frames_sent = 0
         self.processed = Counter()
         self.startup_pose = None
+        self.last_visual_stamp = None
         self.last_capture = 0
         self.submitted_at = 0.
         self.latencies_ms = []
@@ -197,6 +201,7 @@ class LiveZedOdometry:
                               if self._usable(packet) and packet['fusion'] == 'VISUAL INERTIAL'), None)
                 if ready is not None:
                     self.startup_pose = ready
+                    self.last_visual_stamp = ready['frame']
                     print(f'Online Gen3 ready with {self.samples_sent} raw IMU samples and stock calibration.', flush=True)
                     return
             sleep(0.03)
@@ -221,6 +226,12 @@ class LiveZedOdometry:
                 self.processed['NO_MATCHING_POSE' if packet is None else 'REJECTED ' + packet['fusion']] += 1
                 return None, 'zed_no_pose', None
         else:
+            if packet['fusion'] == 'INERTIAL':
+                if stamp - self.last_visual_stamp >= MAX_INERTIAL_ONLY_NS:
+                    self.processed['INERTIAL_ONLY_TIMEOUT'] += 1
+                    return None, 'zed_inertial_timeout', None
+            else:
+                self.last_visual_stamp = stamp
             state = 'zed_' + packet['fusion'].lower().replace(' ', '_')
             self.processed[packet['fusion']] += 1
             self.latencies_ms.append((monotonic() - self.submitted_at) * 1000)

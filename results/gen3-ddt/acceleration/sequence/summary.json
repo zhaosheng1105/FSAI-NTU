@@ -1,0 +1,84 @@
+{
+  "event": "acceleration",
+  "pass_tested_checks": true,
+  "end_reason": "mission_finished",
+  "simulated_as_finished": true,
+  "staging_offset_m": 0.3004447338620846,
+  "staging_target_m": 0.3,
+  "expected_finish_count": 1,
+  "verified_finish_count": 1,
+  "start_s": 0.9751392934115624,
+  "crossings_s": [
+    26.316374312762335
+  ],
+  "traverse_order": [],
+  "timed_s": 25.341235019350773,
+  "finish_s": 26.316374312762335,
+  "stopped": true,
+  "stop_past_line_m": 4.172155038578296,
+  "stop_limit_m": 100.0,
+  "cone_hits": 0,
+  "outside_center_frames": 0,
+  "cross_track_p95_m": 0.010742646099291571,
+  "progress_m": 79.47260009979784,
+  "visual_laps": 1,
+  "visual_gates": [
+    {
+      "t_s": 26.5476581,
+      "observations": 50,
+      "travel_m": 75.84785108715418
+    }
+  ],
+  "estimated_skidpad_order": [],
+  "conflicting_request_frames": 0,
+  "rejected_stereo_pairs": 0,
+  "frames": 339,
+  "duration_s": 29.3913072,
+  "target_speed_m_s": 3.0,
+  "mean_camera_hz": 11.499998884023777,
+  "pose": {
+    "tracked_frames": 339,
+    "frames": 339,
+    "coverage": 1.0,
+    "gt_matched_frames": 339,
+    "position_rmse_m": 0.12966129282438388,
+    "lateral_rmse_m": 0.07792421349399317,
+    "heading_rmse_deg": 0.2967932040109474,
+    "last_tracked_position_error_m": 0.2663705310110672
+  },
+  "state_counts": {
+    "zed_visual_inertial": 339
+  },
+  "causal_loop_closures": [],
+  "imu": {
+    "samples": 9973,
+    "mean_unique_hz": 299.36785828883853,
+    "reader_error": null,
+    "gyro_z_bias_rad_s": -8.53487872518599e-05,
+    "forward_bias_m_s2": -0.0007836305303499103
+  },
+  "zed_gen3": {
+    "model": "ZED 2",
+    "width": 960,
+    "height": 540,
+    "calibration_matches_source": true,
+    "fx": 529.7999877929688,
+    "fy": 529.7999877929688,
+    "cx": 480.0,
+    "cy": 270.0,
+    "baseline_m": 0.12000000476837158,
+    "version": "5.6.1",
+    "mode": "GEN_3",
+    "area_memory": false,
+    "compute_preference": "AUTO",
+    "imu_fusion": true,
+    "control_fusion_states": {
+      "VISUAL INERTIAL": 339
+    },
+    "stereo_packets_sent": 367,
+    "native_imu_samples_sent": 9490,
+    "pose_ready_and_cones_ms_p95": 63.00000008195639
+  },
+  "cone_detector_backend": "onnxruntime-directml-fp32",
+  "cone_detector_device": 1
+}

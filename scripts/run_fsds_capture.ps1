@@ -78,6 +78,7 @@ try {
     $process = Start-Process @launch -PassThru
     $recorded = $false
     try {
+        if ($ZedOptics) { & $python scripts/windows_scheduling.py $process.Id }
         $ready = $false
         for ($attempt = 0; $attempt -lt 20; $attempt++) {
             if ($process.HasExited) { break }

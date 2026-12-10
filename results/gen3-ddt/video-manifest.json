@@ -1,0 +1,27 @@
+{
+  "acceleration": {
+    "sha256": "d386dc1a381dce4b4c7b89af12c52b638c6c835627250d1fb1db444c71f9bf9a",
+    "bytes": 4861473,
+    "summary": "acceleration/sequence/summary.json"
+  },
+  "skidpad": {
+    "sha256": "169033e2a00b7a8f7b2c4c67998a5aa8a00f429b8b58bd0da056fffd9731e978",
+    "bytes": 14449015,
+    "summary": "skidpad/sequence/summary.json"
+  },
+  "autocross": {
+    "sha256": "d149ef9a8de20867409e731a76747ab21780752c8c1dabf8d8b6793497b424f2",
+    "bytes": 9424557,
+    "summary": "autocross/sequence/summary.json"
+  },
+  "trackdrive": {
+    "sha256": "8eb74c288438de99c70d1b554d05b2d02484eda310e714534877d63a0e3ec763",
+    "bytes": 72591829,
+    "summary": "trackdrive/sequence/summary.json"
+  },
+  "demonstration": {
+    "sha256": "3b43e0dac805679616b9f01c7855972e5bce30fdc0e19de1535341086c5befd1",
+    "bytes": 2596495,
+    "summary": "demonstration/sequence/summary.json"
+  }
+}

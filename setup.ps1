@@ -40,5 +40,36 @@ try {
     }
     & $venv scripts/fetch_assets.py
     if ($LASTEXITCODE -ne 0) { throw 'Install or verify the upstream simulator and weights as described in README.md.' }
+
+    $weights = 'runs/external_weights/zawar_fsoco_yolov8m.onnx'
+    if (-not (Test-Path -LiteralPath $weights -PathType Leaf)) {
+        & $venv -m pip install --no-deps onnx==1.17.0
+        if ($LASTEXITCODE -ne 0) { throw 'Unable to install the ONNX exporter.' }
+        & $venv -c "from ultralytics import YOLO; YOLO('runs/external_weights/zawar_fsoco_yolov8m.pt').export(format='onnx', imgsz=640, opset=17, dynamic=True, simplify=False, half=False, device='cpu')"
+        if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $weights -PathType Leaf)) {
+            throw 'Unable to export the YOLO model to FP32 ONNX.'
+        }
+    }
+    & $venv -m pip install --no-deps --upgrade --target runs/ort_dml onnxruntime-directml==1.23.0
+    if ($LASTEXITCODE -ne 0) { throw 'Unable to install the isolated DirectML runtime.' }
+    & $venv -m pip install --no-deps 'https://download.stereolabs.com/py/pyzed-5.6-cp312-cp312-win_amd64.whl'
+    if ($LASTEXITCODE -ne 0) { throw 'Unable to install the ZED SDK Python API.' }
+
+    $sender = 'runs/zed_vendor/sender'
+    $dll = Join-Path $sender 'sl_zed64.dll'
+    $dllHash = '9E52AE1D5DBE07A36F4B6C3FA618A53D8F9CDB5EB763059B3BD2C03E5BC8503A'
+    if (-not (Test-Path -LiteralPath $dll -PathType Leaf) -or (Get-FileHash -LiteralPath $dll).Hash -ne $dllHash) {
+        $archive = 'runs/zed_vendor/sender.tar.gz'
+        New-Item -ItemType Directory -Path $sender -Force | Out-Null
+        $uri = 'https://stereolabs.sfo2.cdn.digitaloceanspaces.com/utils/zed_isaac_sim/sl_zed/5.6.0/sl_zed64_windows_x86_64_5.6.0.tar.gz'
+        Invoke-WebRequest $uri -OutFile $archive
+        if ((Get-FileHash -LiteralPath $archive).Hash -ne '0171F7291EDA486BFB06C2B4D2003A220AF6B7AD560AE9A60F7476951D3E8E97') {
+            throw 'Unexpected ZED simulator sender archive checksum.'
+        }
+        tar -xzf $archive -C $sender sl_zed64.dll
+        if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $dll).Hash -ne $dllHash) {
+            throw 'Unable to extract and verify the ZED simulator sender.'
+        }
+    }
 }
 finally { Pop-Location }

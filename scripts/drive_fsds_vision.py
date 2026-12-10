@@ -192,8 +192,10 @@ class VisionDriver:
                 and 2 < box.position[0] < 14 and abs(box.position[1]) < 9]
 
     def update(self, left, right, t, stamp, scan=None):
+        start = perf_counter()
         if self.zed is not None:
             self.zed.submit(left, right, stamp)
+        after_submit = perf_counter()
         backlog = []
         if self.lidar_stream is not None:
             backlog = self.lidar_stream.take_until(stamp)
@@ -209,7 +211,9 @@ class VisionDriver:
                                    interpolation=cv2.INTER_NEAREST) / self.scale
         else:
             disparity = self.stereo.compute(gray, gray_right)
-        found, _ = self.detector(left)
+        after_disparity = perf_counter()
+        found, detector_ms = self.detector(left)
+        self.perception_timing = ((after_submit - start) * 1000, (after_disparity - after_submit) * 1000, detector_ms)
         stereo_boxes = [Box(box.label, box.xyxy, box.score, cone_position(self.camera, box.xyxy, disparity))
                         for box in found]
         boxes = stereo_boxes
@@ -385,6 +389,9 @@ class TrackScore:
 
 
 def run(args):
+    if args.zed_optics is not None:
+        from windows_scheduling import prefer_responsive_scheduling
+        prefer_responsive_scheduling()
     cv2.setNumThreads(4)
     args.out.mkdir(parents=True, exist_ok=False)
     cache = args.out / '.ultralytics'
@@ -436,7 +443,11 @@ def run(args):
             driver.mission = Demonstration()
             evaluator = DemoObserver(fixture(args.mission), world_origin)
         elif args.mission is not None:
-            driver.mission = Mission(args.mission, verified_skidpad=args.verify_skidpad or args.skidpad_visual_map)
+            native_skidpad = args.zed_optics is not None and args.mission == 'skidpad'
+            driver.mission = Mission(args.mission, verified_skidpad=(args.verify_skidpad or args.skidpad_visual_map
+                                                                    or native_skidpad))
+            if native_skidpad:
+                driver.mission.skidpad.arc_inset = 0.40
             if args.skidpad_visual_map:
                 driver.skidpad_odometry = SkidpadVisualOdometry(camera, driver.mission.gate.pair)
                 driver.mission.skidpad.set_reference(driver.skidpad_odometry.origin, arc_inset=0.40)
@@ -505,11 +516,13 @@ def capture(args, client, inputs, physical, driver, evaluator, truth_cones, worl
                           'truth_x_m', 'truth_y_m', 'truth_yaw_rad', 'track_error_m', 'progress_m',
                           'estimated_speed_m_s', 'throttle', 'steer', 'brake',
                           'target_forward_m', 'target_left_m', 'cones', 'step_ms', 'mission_state',
-                          'mission_laps', 'skidpad_phase_rad', 'lidar_landmarks_visible', 'lidar_inliers'))
+                          'mission_laps', 'skidpad_phase_rad', 'lidar_landmarks_visible', 'lidar_inliers',
+                          'capture_ms', 'zed_submit_ms', 'disparity_ms', 'detector_ms'))
             for i in range(args.frames):
                 start = perf_counter()
                 scan = client.read_lidar() if driver.lidar is not None and driver.lidar_stream is None else None
                 left_response, right_response, left, right = inputs.read()
+                capture_ms = (perf_counter() - start) * 1000
                 stamp = left_response[b'time_stamp']
                 if abs(stamp - right_response[b'time_stamp']) > 6_000_000:
                     if args.mission is None:
@@ -549,6 +562,8 @@ def capture(args, client, inputs, physical, driver, evaluator, truth_cones, worl
                     reason = 'lidar_stream_failure'
                 elif conflict:
                     reason = 'conflicting_control_requests'
+                elif state == 'zed_inertial_timeout':
+                    reason = 'gen3_inertial_only_timeout'
                 elif outside_since is not None and t - outside_since >= 0.65:
                     reason = 'sustained_out_of_lane'
                 elif blind_since is not None and t - blind_since >= (30 if race else 4):
@@ -580,17 +595,23 @@ def capture(args, client, inputs, physical, driver, evaluator, truth_cones, worl
                               *pose_xy(actual_local), lateral, evaluator.progress, driver.speed, *command,
                               *(target or ('', '')), len(boxes), elapsed, mission.state if mission else '',
                               mission.laps if mission else '', phase, lidar.point_count if lidar else '',
-                              lidar.inliers if lidar else ''))
+                              lidar.inliers if lidar else '', capture_ms, *driver.perception_timing))
                 left = left.copy()
                 draw_boxes(left, boxes)
                 label = 'Stereo + IMU' if args.imu else ('Stereo' if args.lidar else 'Camera-only')
                 if driver.zed is not None:
-                    label = 'ZED SDK Gen3'
+                    label = f'Gen3 | {args.mission}'
                 if args.lidar:
                     label += ' + LiDAR'
                 text = f'{label}  {state}  {driver.speed:.1f} m/s  {evaluator.progress:.0f} m'
-                cv2.rectangle(left, (4, 4), (min(610, physical.width - 1), 34), (25, 25, 25), -1)
-                cv2.putText(left, text, (12, 25), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (255, 255, 255), 1, cv2.LINE_AA)
+                cv2.rectangle(left, (4, 4), (min(720, physical.width - 1), 34), (25, 25, 25), -1)
+                cv2.putText(left, text, (12, 25), cv2.FONT_HERSHEY_SIMPLEX, 0.58, (255, 255, 255), 1, cv2.LINE_AA)
+                if driver.zed is not None:
+                    stage = mission.state
+                    if isinstance(mission, Mission):
+                        stage += f'  |  Finish count {mission.laps}/{mission.lap_goal}'
+                    cv2.rectangle(left, (4, 35), (min(520, physical.width - 1), 59), (25, 25, 25), -1)
+                    cv2.putText(left, stage, (12, 52), cv2.FONT_HERSHEY_SIMPLEX, 0.49, (255, 255, 255), 1, cv2.LINE_AA)
                 writer.write(left)
                 if i % 50 == 0 or finished:
                     stream.flush()
@@ -633,12 +654,12 @@ def capture(args, client, inputs, physical, driver, evaluator, truth_cones, worl
         if isinstance(mission, Mission):
             result.update(visual_laps=mission.laps, visual_gates=mission.gate.debug_events,
                           estimated_skidpad_order=mission.skidpad.completed if mission.skidpad else [])
-            if args.verify_skidpad or args.skidpad_visual_map:
+            if args.verify_skidpad or args.skidpad_visual_map or (driver.zed and args.mission == 'skidpad'):
                 result['verified_gate_events_onboard'] = mission.skidpad.crossings
                 result['skidpad_gate_observations'] = len(mission.skidpad.gate_samples)
+                result['skidpad_arc_inset_m'] = mission.skidpad.arc_inset
             if driver.skidpad_odometry is not None:
                 result['skidpad_visual_map'] = driver.skidpad_odometry.summary()
-                result['skidpad_arc_inset_m'] = driver.mission.skidpad.arc_inset
         result['pass_tested_checks'] = result['pass_tested_checks'] and conflicting_requests == 0
         result.update(conflicting_request_frames=conflicting_requests,
                       rejected_stereo_pairs=rejected_pairs,
@@ -686,7 +707,7 @@ if __name__ == '__main__':
     parser.add_argument('--imu-hz', type=int, metavar='20..1000', default=100,
                         help='Target poll rate for the FSDS raw IMU.')
     parser.add_argument('--zed-vendor', type=Path)
-    parser.add_argument('--zed-optics', type=Path, help='Use stock ZED SDK Gen3 for live Autocross localization.')
+    parser.add_argument('--zed-optics', type=Path, help='Use stock ZED SDK Gen3 for live mission localization.')
     parser.add_argument('--zed-port', type=int, default=30600)
     parser.add_argument('--lidar', action='store_true')
     parser.add_argument('--lidar-odometry', action='store_true')
@@ -698,9 +719,9 @@ if __name__ == '__main__':
         parser.error('--onnx-provider requires ONNX detector weights.')
     if not 20 <= options.imu_hz <= 1000:
         parser.error('--imu-hz must be between 20 and 1000.')
-    if options.zed_optics is not None and (options.zed_vendor is None or options.mission != 'autocross'
-                                         or not options.imu or options.lidar):
-        parser.error('--zed-optics requires --zed-vendor, --mission autocross and --imu without --lidar.')
+    if options.zed_optics is not None and (options.zed_vendor is None or options.mission is None
+                                         or not options.imu or options.lidar or options.skidpad_visual_map):
+        parser.error('--zed-optics requires --zed-vendor, --mission and --imu, with no alternate localizer.')
     if not 1024 <= options.zed_port <= 65532 or options.zed_port % 2:
         parser.error('--zed-port must be an even, non-privileged port.')
     if options.lidar_odometry and not (options.lidar and options.imu):

@@ -1,0 +1,126 @@
+{
+  "event": "skidpad",
+  "pass_tested_checks": true,
+  "end_reason": "mission_finished",
+  "simulated_as_finished": true,
+  "staging_offset_m": 15.0003597848264,
+  "staging_target_m": 15.0,
+  "expected_finish_count": 4,
+  "verified_finish_count": 4,
+  "start_s": 11.301971587834355,
+  "crossings_s": [
+    52.346988080140186,
+    91.89839219271883,
+    131.31367085162108,
+    170.92313547948044
+  ],
+  "traverse_order": [
+    "right",
+    "right",
+    "left",
+    "left"
+  ],
+  "timed_s": 39.580434370218995,
+  "finish_s": 170.92313547948044,
+  "stopped": true,
+  "stop_past_line_m": 2.882745491749887,
+  "stop_limit_m": 25.0,
+  "cone_hits": 0,
+  "outside_center_frames": 0,
+  "cross_track_p95_m": 0.5850803667342335,
+  "progress_m": 246.11197762445636,
+  "visual_laps": 4,
+  "visual_gates": [
+    {
+      "t_s": 11.7531793,
+      "observations": 43,
+      "travel_m": 15.684779502724709
+    },
+    {
+      "t_s": 131.5755213,
+      "observations": 8,
+      "travel_m": 186.02832673854215
+    }
+  ],
+  "estimated_skidpad_order": [
+    "right",
+    "right",
+    "left",
+    "left"
+  ],
+  "verified_gate_events_onboard": [
+    {
+      "t_s": 52.3767328,
+      "side": "right",
+      "direction_cosine": 0.9868222076892554
+    },
+    {
+      "t_s": 92.0922892,
+      "side": "right",
+      "direction_cosine": 0.9831150014867451
+    },
+    {
+      "t_s": 131.431834,
+      "side": "left",
+      "direction_cosine": 0.9882304530768002
+    },
+    {
+      "t_s": 171.0361524,
+      "side": "left",
+      "direction_cosine": 0.9860109376275025
+    }
+  ],
+  "skidpad_gate_observations": 23,
+  "skidpad_arc_inset_m": 0.4,
+  "conflicting_request_frames": 0,
+  "rejected_stereo_pairs": 0,
+  "frames": 2227,
+  "duration_s": 174.3378427,
+  "target_speed_m_s": 1.65,
+  "mean_camera_hz": 12.768312177812671,
+  "pose": {
+    "tracked_frames": 2227,
+    "frames": 2227,
+    "coverage": 1.0,
+    "gt_matched_frames": 2227,
+    "position_rmse_m": 0.4980901623562117,
+    "lateral_rmse_m": 0.29241866341316786,
+    "heading_rmse_deg": 1.7635985204958653,
+    "last_tracked_position_error_m": 0.2455164099227493
+  },
+  "state_counts": {
+    "zed_visual_inertial": 2227
+  },
+  "causal_loop_closures": [],
+  "imu": {
+    "samples": 50255,
+    "mean_unique_hz": 283.27818113157633,
+    "reader_error": null,
+    "gyro_z_bias_rad_s": -6.631022370129358e-05,
+    "forward_bias_m_s2": 0.0006000381836201996
+  },
+  "zed_gen3": {
+    "model": "ZED 2",
+    "width": 960,
+    "height": 540,
+    "calibration_matches_source": true,
+    "fx": 529.7999877929688,
+    "fy": 529.7999877929688,
+    "cx": 480.0,
+    "cy": 270.0,
+    "baseline_m": 0.12000000476837158,
+    "version": "5.6.1",
+    "mode": "GEN_3",
+    "area_memory": false,
+    "compute_preference": "AUTO",
+    "imu_fusion": true,
+    "control_fusion_states": {
+      "VISUAL INERTIAL": 2227
+    },
+    "stereo_packets_sent": 2236,
+    "native_imu_samples_sent": 49842,
+    "pose_ready_and_cones_ms_p95": 61.99999991804361
+  },
+  "cone_detector_backend": "onnxruntime-directml-fp32",
+  "cone_detector_device": 1
+}

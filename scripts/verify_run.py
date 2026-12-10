@@ -31,7 +31,8 @@ def failures(run, mission, require_gen3=False):
         checks["independent finish count"] = summary["verified_finish_count"] == FINISH_COUNTS[mission]
         checks["AS Finished"] = summary["simulated_as_finished"]
     if mission == "skidpad":
-        checks["visual map active"] = bool(summary.get("skidpad_visual_map"))
+        if not require_gen3:
+            checks["visual map active"] = bool(summary.get("skidpad_visual_map"))
         checks["right-right-left-left at the timing line"] = (
             summary["traverse_order"] == summary["estimated_skidpad_order"] == SKIDPAD_ORDER)
         checks["stationary within 25 m of the finish"] = (
@@ -42,6 +43,9 @@ def failures(run, mission, require_gen3=False):
             sdk.get("mode") == "GEN_3" and sdk.get("imu_fusion") and sdk.get("calibration_matches_source"))
         checks["VISUAL INERTIAL localization in the driving loop"] = (
             sdk.get("control_fusion_states", {}).get("VISUAL INERTIAL", 0) > 0)
+        checks["Gen3 is the sole localizer"] = all(name.startswith('zed_') for name in summary.get('state_counts', {}))
+        if mission != "demonstration":
+            checks["onboard finish count"] = summary.get("visual_laps") == FINISH_COUNTS[mission]
     for label, pass_check in checks.items():
         if not pass_check:
             yield label

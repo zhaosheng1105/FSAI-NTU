@@ -1,0 +1,67 @@
+{
+  "event": "demonstration",
+  "pass_tested_checks": true,
+  "end_reason": "mission_finished",
+  "first_brake_at_m": 12.024558871576215,
+  "first_full_stop_at_m": 12.579753195269,
+  "requested_emergency_brake_at_m": 24.766330871252393,
+  "second_drive_distance_m": 12.186577675983393,
+  "steering_request_sweep": true,
+  "final_status": "standstill_after_brake_request",
+  "cone_hits": 0,
+  "outside_center_frames": 0,
+  "cross_track_p95_m": 0.004117686555191656,
+  "progress_m": 25.478184489474742,
+  "physical_ebs_verified": false,
+  "conflicting_request_frames": 0,
+  "rejected_stereo_pairs": 0,
+  "frames": 215,
+  "duration_s": 23.2592127,
+  "target_speed_m_s": 2.6,
+  "mean_camera_hz": 9.200655360101678,
+  "pose": {
+    "tracked_frames": 215,
+    "frames": 215,
+    "coverage": 1.0,
+    "gt_matched_frames": 215,
+    "position_rmse_m": 0.11421404076501418,
+    "lateral_rmse_m": 0.03424352526747941,
+    "heading_rmse_deg": 0.40591418475697705,
+    "last_tracked_position_error_m": 0.1452374918917655
+  },
+  "state_counts": {
+    "zed_visual_inertial": 215
+  },
+  "causal_loop_closures": [],
+  "imu": {
+    "samples": 6857,
+    "mean_unique_hz": 255.2392899429097,
+    "reader_error": null,
+    "gyro_z_bias_rad_s": -0.0002839731168933213,
+    "forward_bias_m_s2": -0.002139613963663578
+  },
+  "zed_gen3": {
+    "model": "ZED 2",
+    "width": 960,
+    "height": 540,
+    "calibration_matches_source": true,
+    "fx": 529.7999877929688,
+    "fy": 529.7999877929688,
+    "cx": 480.0,
+    "cy": 270.0,
+    "baseline_m": 0.12000000476837158,
+    "version": "5.6.1",
+    "mode": "GEN_3",
+    "area_memory": false,
+    "compute_preference": "AUTO",
+    "imu_fusion": true,
+    "control_fusion_states": {
+      "VISUAL INERTIAL": 215
+    },
+    "stereo_packets_sent": 245,
+    "native_imu_samples_sent": 6415,
+    "pose_ready_and_cones_ms_p95": 250.0
+  },
+  "cone_detector_backend": "onnxruntime-directml-fp32",
+  "cone_detector_device": 1
+}
