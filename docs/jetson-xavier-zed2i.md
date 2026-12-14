@@ -2,15 +2,30 @@
 
 本分支使用实体 ZED 2i 的双目深度和 IMU，沿用仿真分支的 YOLOv8m 锥桶权重。程序记录相机定位轨迹、锥桶的局部与世界坐标，并在蓝、黄两侧有足够深度观测时绘制前方中心线。测试只需要 Jetson Xavier、ZED 2i 和摆放好的锥桶。
 
-## 1. 检查 Jetson 系统
+## 1. 推荐的 Jetson 板载系统
+
+| 项目 | ZED 2i 手持实测推荐 |
+| --- | --- |
+| 设备 | Jetson AGX Xavier 或 Xavier NX |
+| 板上操作系统 | Ubuntu 20.04 |
+| NVIDIA 软件套件 | JetPack 5.1.2 |
+| Jetson Linux（L4T） | 35.4.1，用于匹配 ZED SDK |
+| 相机 SDK | ZED SDK 5.2.3，支持 Gen3 视觉惯性定位 |
+
+JetPack 是 NVIDIA 的软件套件，包含 Jetson Linux 和 CUDA、TensorRT 等组件。Jetson Linux 也叫 L4T，它用 Ubuntu 作为系统基础，并提供这块板子的内核和驱动。安装脚本根据 **板上的 L4T 版本** 选择 ZED SDK。 [NVIDIA JetPack 5.1.2](https://developer.nvidia.com/embedded/jetpack-sdk-512) · [ZED SDK 5.2 下载](https://www.stereolabs.com/developers/release/5.2)
+
+Xavier 的最后一版官方系统是 JetPack 5.1.8 / L4T 35.7.0，底层同样为 Ubuntu 20.04。本分支为上表的 35.4.1 提供 ZED SDK 一键安装。已装 35.7.0 或其他 L4T 35.x 时，先按下表检查现有 SDK 和匹配的安装包。 [Xavier 最后一版官方系统](https://developer.nvidia.com/embedded/jetson-linux-r357) · [ZED SDK 平台兼容表](https://docs.stereolabs.com/docs/development/zed-sdk/supported-platforms)
+
+Ubuntu 24.04 可以用于通过 SSH 操作 Jetson 的电脑。Xavier 板上的官方系统使用 Ubuntu 20.04，板上运行 24.04 时，安装脚本会在配置前退出并报告系统版本。
+
+在 **Xavier 板上** 执行以下命令，查看板型、L4T 和 Ubuntu 版本。
 
 ```bash
-tr -d '\0' </proc/device-tree/model; echo
+tr -d '\0' </proc/device-tree/model
+echo
 cat /etc/nv_tegra_release
 cat /etc/os-release
 ```
-
-**首选 AGX Xavier 或 Xavier NX，JetPack 5.1.2 / L4T 35.4.1 / Ubuntu 20.04。** 这套组合可自动安装 ZED SDK 5.2.3，运行 Gen3 视觉惯性定位。Ubuntu 24.04 如果是操作电脑的系统，可以照常通过 SSH 操作 Jetson。如果 24.04 是 Xavier 板上运行的系统，请先确认板型和 L4T。Xavier 的官方 JetPack 5 系统基于 Ubuntu 20.04，脚本会在安装前退出并报告检测结果。 [NVIDIA JetPack 版本表](https://developer.nvidia.com/embedded/jetpack-archive) · [ZED SDK 平台兼容表](https://docs.stereolabs.com/docs/development/zed-sdk/supported-platforms) · [ZED SDK 5.2 下载](https://www.stereolabs.com/developers/release/5.2)
 
 | 板上 L4T | 安装脚本选择 | 定位 |
 | --- | --- | --- |

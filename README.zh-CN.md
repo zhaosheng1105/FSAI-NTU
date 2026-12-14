@@ -2,7 +2,9 @@
 
 [English](README.md)
 
-实物相机请看 [Jetson Xavier + ZED 2i 手持实测指南](docs/jetson-xavier-zed2i.md)。
+**AGX Xavier / Xavier NX 板载系统推荐**
+
+ZED 2i 手持实测用 **Ubuntu 20.04 + JetPack 5.1.2 / Jetson Linux（L4T）35.4.1**。安装脚本会为这套系统选择 ZED SDK 5.2.3。 [NVIDIA JetPack 5.1.2](https://developer.nvidia.com/embedded/jetpack-sdk-512) · [手持实测指南](docs/jetson-xavier-zed2i.md)
 
 本分支用 ZED SDK 的 Gen3 原生定位和 YOLOv8m 锥桶检测，在 Windows 上闭环验证 FSDS 的 DDT 赛项。传感器配置对应单台 ZED 2i 的双目和内置 IMU。每次启动都会重新初始化定位和赛道观测。
 

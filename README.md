@@ -2,7 +2,9 @@
 
 [简体中文](README.zh-CN.md)
 
-[Jetson Xavier + physical ZED 2i handheld test (中文)](docs/jetson-xavier-zed2i.md)
+**Recommended on-board system for the physical ZED 2i test on AGX Xavier or Xavier NX**
+
+Ubuntu 20.04 with **JetPack 5.1.2 / Jetson Linux (L4T) 35.4.1**. The setup script selects ZED SDK 5.2.3 for this release. [NVIDIA JetPack 5.1.2](https://developer.nvidia.com/embedded/jetpack-sdk-512) · [Handheld test guide (中文)](docs/jetson-xavier-zed2i.md)
 
 Windows closed-loop FSDS validation with native ZED SDK Gen3 localization and YOLOv8m cone detection. The sensor configuration represents one ZED 2i with its stereo cameras and onboard IMU. The same pipeline runs every supported mission and starts each run with fresh state.
 
