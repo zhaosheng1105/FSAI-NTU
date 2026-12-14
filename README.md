@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md)
 
+[Jetson Xavier + physical ZED 2i handheld test (中文)](docs/jetson-xavier-zed2i.md)
+
 Windows closed-loop FSDS validation with native ZED SDK Gen3 localization and YOLOv8m cone detection. The sensor configuration represents one ZED 2i with its stereo cameras and onboard IMU. The same pipeline runs every supported mission and starts each run with fresh state.
 
 ## Simulation results and recordings

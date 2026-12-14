@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+实物相机请看 [Jetson Xavier + ZED 2i 手持实测指南](docs/jetson-xavier-zed2i.md)。
+
 本分支用 ZED SDK 的 Gen3 原生定位和 YOLOv8m 锥桶检测，在 Windows 上闭环验证 FSDS 的 DDT 赛项。传感器配置对应单台 ZED 2i 的双目和内置 IMU。每次启动都会重新初始化定位和赛道观测。
 
 ## 仿真结果与录像

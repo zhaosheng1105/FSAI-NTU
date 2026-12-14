@@ -1,5 +1,7 @@
 """Cone detector adapter and one-to-one IoU scoring at a fixed confidence."""
 
+from __future__ import annotations
+
 from ast import literal_eval
 from collections import Counter, defaultdict
 from dataclasses import dataclass
@@ -95,10 +97,10 @@ class Detector:
 class OnnxConeDetector:
     """Run an Ultralytics YOLOv8 FP32 export without loading PyTorch in the controller."""
 
-    def __init__(self, weights, conf, size, provider='cpu', device_id=0):
+    def __init__(self, weights, conf, size, provider='cpu', device_id=0, threads=4):
         import onnxruntime as ort
         options = ort.SessionOptions()
-        options.intra_op_num_threads = 4
+        options.intra_op_num_threads = threads
         provider_names = {'cpu': 'CPUExecutionProvider', 'cuda': 'CUDAExecutionProvider',
                           'directml': 'DmlExecutionProvider'}
         selected = provider_names[provider]

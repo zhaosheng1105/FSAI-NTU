@@ -14,8 +14,11 @@ ASSETS = json.loads((ROOT / "configs/assets.json").read_text(encoding="utf-8"))
 
 
 def verify(path, expected):
+    digest = hashlib.sha256()
     with path.open("rb") as stream:
-        actual = hashlib.file_digest(stream, "sha256").hexdigest()
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    actual = digest.hexdigest()
     if actual != expected:
         raise ValueError(f"SHA-256 mismatch for {path}: expected {expected}, got {actual}")
 
